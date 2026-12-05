@@ -1,0 +1,288 @@
+import { StyleSheet } from "react-native";
+
+export const styles = StyleSheet.create({
+  cardContainer: {
+    width: "100%",
+    alignSelf: "stretch",
+    minWidth: 0,
+    backgroundColor: "#13171E",
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: "rgba(255, 255, 255, 0.08)",
+    overflow: "hidden",
+  },
+  cardContainerCompact: {
+    padding: 16,
+  },
+  cardContainerWide: {
+    padding: 28,
+  },
+  gradientFill: {
+    position: "absolute",
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+  },
+  contentWrapper: {
+    flexDirection: "column",
+    gap: 28,
+  },
+  contentWrapperRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  leftSection: {
+    flex: 1,
+  },
+  leftSectionCompact: {
+    alignItems: "center",
+  },
+  leftSectionWide: {
+    maxWidth: "54%",
+    paddingRight: 16,
+  },
+  badge: {
+    flexDirection: "row",
+    alignItems: "center",
+    alignSelf: "flex-start",
+    backgroundColor: "rgba(37, 99, 235, 0.16)",
+    borderWidth: 1,
+    borderColor: "rgba(59, 130, 246, 0.35)",
+    borderRadius: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    marginBottom: 20,
+    gap: 8,
+  },
+  badgeCompact: {
+    alignSelf: "center",
+  },
+  badgeText: {
+    color: "#93C5FD",
+    fontSize: 11,
+    fontWeight: "600",
+    letterSpacing: 1.2,
+  },
+  headline: {
+    color: "#F8FAFC",
+    fontSize: 30,
+    fontWeight: "800",
+    lineHeight: 38,
+    marginBottom: 14,
+  },
+  headlineCompact: {
+    fontSize: 24,
+    lineHeight: 31,
+    textAlign: "center",
+  },
+  subheadline: {
+    color: "#94A3B8",
+    fontSize: 14,
+    lineHeight: 22,
+    marginBottom: 24,
+  },
+  subheadlineCompact: {
+    textAlign: "center",
+  },
+  storeButtonsRow: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 12,
+    marginBottom: 24,
+  },
+  storeButtonsRowCompact: {
+    justifyContent: "center",
+  },
+  storeButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#0E1217",
+    borderWidth: 1,
+    borderColor: "rgba(255, 255, 255, 0.12)",
+    borderRadius: 10,
+    paddingVertical: 10,
+    paddingHorizontal: 16,
+    gap: 12,
+  },
+  storeButtonCompact: {
+    paddingHorizontal: 12,
+  },
+  storeButtonTextGroup: {
+    justifyContent: "center",
+  },
+  storeLabelSmall: {
+    color: "#94A3B8",
+    fontSize: 9,
+    fontWeight: "600",
+    letterSpacing: 0.8,
+  },
+  storeLabelLarge: {
+    color: "#FFFFFF",
+    fontSize: 13,
+    fontWeight: "700",
+    marginTop: 1,
+  },
+  ratingRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    flexWrap: "wrap",
+    gap: 10,
+  },
+  ratingRowCompact: {
+    justifyContent: "center",
+  },
+  starsGroup: {
+    flexDirection: "row",
+    gap: 3,
+  },
+  starIcon: {
+    marginRight: 1,
+  },
+  ratingText: {
+    color: "#94A3B8",
+    fontSize: 12,
+    flexShrink: 1,
+  },
+  ratingTextCompact: {
+    textAlign: "center",
+  },
+  rightSection: {
+    flexDirection: "column",
+    alignItems: "flex-start",
+    gap: 24,
+  },
+  rightSectionCompact: {
+    width: "100%",
+  },
+  rightSectionMobile: {
+    alignItems: "center",
+  },
+  rightSectionWide: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 24,
+    flexShrink: 1,
+  },
+  qrCard: {
+    backgroundColor: "#0D1015",
+    borderWidth: 1,
+    borderColor: "rgba(255, 255, 255, 0.08)",
+    borderRadius: 16,
+    padding: 16,
+    alignItems: "center",
+    width: 168,
+  },
+  qrBox: {
+    width: 124,
+    height: 124,
+    backgroundColor: "#FFFFFF",
+    borderRadius: 12,
+    padding: 12,
+    marginBottom: 14,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  qrMockPattern: {
+    width: "100%",
+    height: "100%",
+    position: "relative",
+  },
+  qrFinderTopLeft: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    width: 26,
+    height: 26,
+    borderWidth: 3,
+    borderColor: "#0F172A",
+    backgroundColor: "#0F172A",
+  },
+  qrFinderTopRight: {
+    position: "absolute",
+    top: 0,
+    right: 0,
+    width: 26,
+    height: 26,
+    borderWidth: 3,
+    borderColor: "#0F172A",
+    backgroundColor: "#0F172A",
+  },
+  qrFinderBottomLeft: {
+    position: "absolute",
+    bottom: 0,
+    left: 0,
+    width: 26,
+    height: 26,
+    borderWidth: 3,
+    borderColor: "#0F172A",
+    backgroundColor: "#0F172A",
+  },
+  qrCenterDashes: {
+    position: "absolute",
+    top: "46%",
+    left: 0,
+    right: 0,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    paddingHorizontal: 4,
+  },
+  qrDash: {
+    width: 22,
+    height: 4,
+    backgroundColor: "#0F172A",
+  },
+  qrGlobeBadge: {
+    position: "absolute",
+    bottom: -2,
+    right: -2,
+    width: 24,
+    height: 24,
+    borderRadius: 6,
+    backgroundColor: "#2563EB",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  qrTitle: {
+    color: "#F8FAFC",
+    fontSize: 13,
+    fontWeight: "700",
+    marginBottom: 4,
+  },
+  qrSubtitle: {
+    color: "#64748B",
+    fontSize: 11,
+    lineHeight: 16,
+    textAlign: "center",
+  },
+  featuresList: {
+    gap: 14,
+  },
+  featuresListCompact: {
+    width: "100%",
+  },
+  featuresListMobile: {
+    alignItems: "center",
+  },
+  featureItem: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+  },
+  featureItemMobile: {
+    alignSelf: "center",
+  },
+  featureIcon: {
+    width: 16,
+  },
+  featureText: {
+    color: "#CBD5E1",
+    fontSize: 13,
+    fontWeight: "500",
+    flexShrink: 1,
+  },
+  featureTextMobile: {
+    textAlign: "left",
+  },
+});

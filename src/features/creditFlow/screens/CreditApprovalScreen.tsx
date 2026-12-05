@@ -1,0 +1,43 @@
+import React from 'react';
+import { Pressable, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
+import { useAppSelector } from '@/core/reduxHooks';
+import { AppColors } from '@/shared/theme/Colors';
+import { CreditFlowPage } from '../components/CreditFlowPage';
+import { styles } from '../styles/CreditFlow.styles';
+
+export const CreditApprovalScreen = (): React.JSX.Element => {
+  const isApproved = useAppSelector((state) => state.creditFlow.approvalStatus === 'approved');
+
+  const viewCreditScore = (): void => {
+    router.replace('/creditflow/score');
+  };
+
+  return (
+    <CreditFlowPage
+      title={isApproved ? 'Card approved' : 'Card request successful'}
+      subtitle={isApproved ? 'Your credit card request has been approved.' : 'Your request has been received.'}
+      backLabel="Credit limit"
+      onBack={() => router.back()}
+    >
+      <View style={styles.panel}>
+        <View style={styles.requestSuccessIcon}>
+          <Ionicons name={isApproved ? 'checkmark-circle' : 'checkmark'} size={26} color={AppColors.successText} />
+        </View>
+        <Text style={styles.panelTitle}>{isApproved ? 'Your card is approved' : 'Your card request was successful'}</Text>
+        <Text style={styles.bodyText}>
+          {isApproved
+            ? 'Your approved credit limit and score are available on your credit score screen.'
+            : 'Your application has been submitted. You can view your credit score while we review your request.'}
+        </Text>
+        <View style={styles.progressTrack}><View style={[styles.progressFill, { width: '75%' }]} /></View>
+        <Text style={styles.rowTitle}>{isApproved ? 'Approved' : 'Waiting approval'}</Text>
+        <Text style={styles.rowDetail}>{isApproved ? 'Your credit card is ready.' : 'Card approval · Usually 24 to 48 hours'}</Text>
+        <Pressable accessibilityRole="button" onPress={viewCreditScore} style={styles.button}>
+          <Text style={styles.buttonText}>View credit score</Text>
+        </Pressable>
+      </View>
+    </CreditFlowPage>
+  );
+};

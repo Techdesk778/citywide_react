@@ -1,0 +1,55 @@
+import { StyleSheet, type ViewStyle } from 'react-native';
+import { AppColors } from '@/shared/theme/Colors';
+
+export const getUsageWidthStyle = (percentage: number): ViewStyle => ({
+  width: `${percentage}%`,
+});
+
+export const styles = StyleSheet.create({
+  container: {
+    backgroundColor: AppColors.surface,
+    borderColor: AppColors.border,
+    borderWidth: 1,
+    borderRadius: 16,
+    padding: 20,
+    gap: 18,
+  },
+  heading: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  headingInfo: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  overviewIcon: {
+    width: 40,
+    height: 40,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 12,
+    backgroundColor: AppColors.elevatedSurface,
+  },
+  title: { color: AppColors.text, fontSize: 18, fontWeight: '700' },
+  subtitle: { color: AppColors.textMuted, fontSize: 13, marginTop: 4 },
+  infoButton: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10, backgroundColor: AppColors.infoSurface },
+  infoButtonText: { color: AppColors.infoText, fontSize: 12, fontWeight: '600' },
+  creditCard: { backgroundColor: AppColors.creditCardSurface, borderColor: AppColors.creditCardBorder, borderWidth: 1, borderRadius: 14, padding: 18 },
+  cardTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  cardName: { color: AppColors.text, fontSize: 15, fontWeight: '700' },
+  cardTag: { color: AppColors.textMutedBlue, fontSize: 10, fontWeight: '700', letterSpacing: 1 },
+  cardNumber: { color: AppColors.textSecondary, fontSize: 15, letterSpacing: 1, marginTop: 24, marginBottom: 18 },
+  cardLabel: { color: AppColors.textMutedBlue, fontSize: 10, fontWeight: '600', letterSpacing: 1 },
+  availableAmount: { color: AppColors.text, fontSize: 24, fontWeight: '800', marginTop: 4 },
+  usageSection: { gap: 12 },
+  metricHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
+  metricLabel: { color: AppColors.textMuted, fontSize: 12 },
+  metricValue: { color: AppColors.textPrimary, fontSize: 12, fontWeight: '600' },
+  progressTrack: { height: 7, borderRadius: 4, overflow: 'hidden', backgroundColor: AppColors.elevatedSurface },
+  progressFill: { height: '100%', backgroundColor: AppColors.primary, borderRadius: 4 },
+  metricRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 4 },
+  alignRight: { alignItems: 'flex-end' },
+  amount: { color: AppColors.textPrimary, fontSize: 14, fontWeight: '700', marginTop: 4 },
+  paymentStatus: { backgroundColor: AppColors.inputSurface, borderRadius: 12, padding: 12 },
+  paymentStatusSettled: { backgroundColor: AppColors.successSurface },
+  statusTitle: { color: AppColors.successText, fontSize: 13, fontWeight: '700' },
+  statusDetail: { color: AppColors.textMuted, fontSize: 12, marginTop: 4 },
+  trendSection: { gap: 4 },
+  sectionTitle: { color: AppColors.textPrimary, fontSize: 14, fontWeight: '600' },
+  limitButton: { alignItems: 'center', borderColor: AppColors.border, borderWidth: 1, borderRadius: 12, paddingVertical: 12 },
+  limitButtonText: { color: AppColors.infoText, fontSize: 14, fontWeight: '700' },
+});

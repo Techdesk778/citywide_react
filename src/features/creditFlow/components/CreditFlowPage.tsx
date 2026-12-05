@@ -1,0 +1,47 @@
+import React from 'react';
+import { Pressable, ScrollView, Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { AppNavigationHeader } from '@/shared/components/AppNavigationHeader';
+import type { RouteKey } from '@/features/home/data/types';
+import { styles } from '../styles/CreditFlow.styles';
+
+interface CreditFlowPageProps {
+  title: string;
+  subtitle: string;
+  eyebrow?: string;
+  children: React.ReactNode;
+  backLabel?: string;
+  onBack?: () => void;
+}
+
+const navigateToRoute = (key: RouteKey): void => {
+  if (key === 'home') router.push('/home');
+  else if (key === 'escrow') router.push('/escrow');
+  else if (key === 'account') router.push('/account');
+  else if (key === 'profile') router.push('/profile');
+  else router.push('/creditflow');
+};
+
+export const CreditFlowPage = ({
+  title,
+  subtitle,
+  eyebrow = 'CREDIT CARD',
+  children,
+  backLabel,
+  onBack,
+}: CreditFlowPageProps): React.JSX.Element => (
+  <View style={styles.root}>
+    <AppNavigationHeader activeKey="creditCard" onSelectRoute={navigateToRoute} onLogoPress={() => router.push('/home')} />
+    <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      {backLabel && onBack ? (
+        <Pressable accessibilityRole="button" onPress={onBack} style={styles.backButton}>
+          <Text style={styles.backText}>‹ {backLabel}</Text>
+        </Pressable>
+      ) : null}
+      <Text style={styles.eyebrow}>{eyebrow}</Text>
+      <Text style={styles.title}>{title}</Text>
+      <Text style={styles.subtitle}>{subtitle}</Text>
+      {children}
+    </ScrollView>
+  </View>
+);
