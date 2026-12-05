@@ -1,5 +1,13 @@
 import type { EscrowCurrency } from '@/features/escrow/data/createEscrow';
 
+// API INTEGRATION:
+// Replace ACCOUNT_NUMBER, ACCOUNT_BALANCE, and ACCOUNT_TRANSACTIONS with:
+// GET /accounts/me, GET /accounts/me/balance, and
+// GET /accounts/me/transactions?cursor=&filter=&limit=20.
+// Example:
+// const account = await apiRequest('/accounts/me');
+// const page = await apiRequest('/accounts/me/transactions?limit=20');
+
 export type AccountTransactionSource = 'account' | 'escrow' | 'creditCard';
 export type AccountTransactionStatus = 'Successful' | 'Pending' | 'Escrow' | 'Settled' | 'Released' | 'Disputed';
 export type AccountTransactionFilter = 'all' | 'in' | 'out' | 'escrow' | 'creditCard';

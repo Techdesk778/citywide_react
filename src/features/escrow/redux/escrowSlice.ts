@@ -1,6 +1,17 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import type { NewEscrowForm, EscrowRole } from '../data/createEscrow';
 
+// API INTEGRATION:
+// Keep this slice for normalized UI state, but set deals only from server
+// responses. Every transition/dispute must call the escrow API first.
+// Example:
+// const deal = await apiRequest(`/escrow/deals/${dealId}/transitions`, {
+//   method: 'POST',
+//   body: { status },
+//   idempotencyKey: crypto.randomUUID(),
+// });
+// dispatch(replaceEscrowDeal(deal));
+
 export type EscrowDealStatus =
   | 'pending'
   | 'awaiting_funds'
@@ -63,6 +74,8 @@ const escrowSlice = createSlice({
       const deal = state.deals.find((item) => item.id === action.payload.id);
       if (deal && allowedStatusTransitions[deal.status].includes(action.payload.status)) {
         // TODO(api): Enforce and persist this transition on the escrow service.
+        // Example: POST /escrow/deals/{dealId}/transitions
+        // Body: { status, idempotencyKey }. Only mutate local state after the server response.
         deal.status = action.payload.status;
       }
     },
@@ -82,6 +95,8 @@ const escrowSlice = createSlice({
       const deal = state.deals.find((item) => item.id === action.payload.id);
       if (deal && ['funded', 'shipped', 'delivered'].includes(deal.status)) {
         // TODO(api): File the dispute with the escrow service and verify the party identity.
+        // Example: POST /escrow/deals/{dealId}/disputes
+        // Body: { reason, details, evidenceReferences, idempotencyKey }.
         deal.status = 'disputed';
         deal.disputeReason = action.payload.reason;
         deal.disputeDetails = action.payload.details;

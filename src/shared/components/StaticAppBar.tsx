@@ -49,6 +49,11 @@ export default function StaticAppBar({
   onLoginPress,
   onGetStartedPress,
 }: StaticAppBarProps): React.JSX.Element {
+  // API INTEGRATION:
+  // Public navigation should restore /auth/session before routing into protected
+  // screens. Example:
+  // const session = await apiRequest('/auth/session');
+  // router.replace(session ? '/home' : '/login');
   const { width } = useWindowDimensions();
   const dispatch = useAppDispatch();
   const isMenuOpen = useAppSelector((state) => state.app.staticAppBarMenuOpen);

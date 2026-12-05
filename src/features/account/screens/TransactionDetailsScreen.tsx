@@ -15,6 +15,15 @@ const sourceNames = {
 } as const;
 
 export const TransactionDetailsScreen = (): React.JSX.Element => {
+  // API INTEGRATION:
+  // Use transactionId from useLocalSearchParams, then call
+  // GET /accounts/me/transactions/{transactionId}.
+  // Example:
+  // const { transactionId } = useLocalSearchParams();
+  // const transaction = await apiRequest(
+  //   `/accounts/me/transactions/${encodeURIComponent(String(transactionId))}`,
+  // );
+  // Only pass opaque IDs between screens; fetch the authoritative record on the detail screen.
   const { transactionId: param } = useLocalSearchParams<{ transactionId: string | string[] }>();
   const transactionId = Array.isArray(param) ? param[0] : param;
   const createdDeals = useAppSelector((state) => state.escrow.deals);

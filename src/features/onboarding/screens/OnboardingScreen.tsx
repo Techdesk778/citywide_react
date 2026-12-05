@@ -15,6 +15,12 @@ import { screenStyles } from "../styles/OnboardingScreen.styles";
 import { CreditLineCta } from "../components/CreditLineCta";
 
 export default function OnboardingScreen(): React.JSX.Element {
+  // API INTEGRATION:
+  // Public marketing state can stay static, but authenticated entry points should
+  // call GET /auth/session before routing.
+  // Example:
+  // const session = await getCurrentSession();
+  // router.replace(session ? '/home' : '/login');
   const { width } = useWindowDimensions();
   const router = useRouter();
   const scrollViewRef = useRef<React.ComponentRef<typeof ScrollView> | null>(

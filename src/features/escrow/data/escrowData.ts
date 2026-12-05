@@ -1,3 +1,9 @@
+// API INTEGRATION:
+// Replace these demo arrays and detail maps with typed responses from:
+// GET /escrow/deals, GET /escrow/deals/{dealId}, and GET /escrow/stats.
+// Example:
+// const deals = await apiRequest('/escrow/deals?status=active');
+// const detail = await apiRequest(`/escrow/deals/${dealId}`);
 export interface EscrowStatItem {
   id: string;
   title: string;

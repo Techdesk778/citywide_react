@@ -14,6 +14,12 @@ const defaultControls = [
 ];
 
 export const CardSettingsScreen = (): React.JSX.Element => {
+  // API INTEGRATION:
+  // GET /cards/{cardId}/controls on mount.
+  // PATCH each control and daily-cap endpoint, passing cardId/idempotencyKey.
+  // Example handoff after save:
+  // router.back();
+  // // Re-fetch GET /cards/{cardId}/controls when returning to settings or score.
   const [controls, setControls] = useState(defaultControls);
   const [frozen, setFrozen] = useState(false);
   const [capEnabled, setCapEnabled] = useState(false);
@@ -22,6 +28,14 @@ export const CardSettingsScreen = (): React.JSX.Element => {
   const [capError, setCapError] = useState('');
 
   const saveDailyCap = (): void => {
+    // API INTEGRATION: PUT /cards/{cardId}/controls/daily-cap.
+    // Example:
+    // const updated = await apiRequest(`/cards/${cardId}/controls/daily-cap`, {
+    //   method: 'PUT',
+    //   body: { enabled: capEnabled, amount },
+    //   idempotencyKey: crypto.randomUUID(),
+    // });
+    // setSavedCap(updated.dailyCap);
     const amount = Number(capInput);
     if (!Number.isSafeInteger(amount) || amount <= 0) {
       setCapError('Enter a daily limit greater than ₦0.');
@@ -37,6 +51,16 @@ export const CardSettingsScreen = (): React.JSX.Element => {
       <View style={styles.panel}>
         <Text style={styles.panelTitle}>Card controls</Text>
         {controls.map((control, index) => (
+          <React.Fragment key={control.label}>
+            {/* API INTEGRATION: PATCH /cards/{cardId}/controls/{controlKey}
+                Example:
+                await apiRequest(`/cards/${cardId}/controls/${control.key}`, {
+                  method: 'PATCH',
+                  body: { enabled },
+                  idempotencyKey: crypto.randomUUID(),
+                });
+                Then reconcile this row with the server response.
+            */}
           <View key={control.label} style={styles.row}>
             <View style={styles.rowCopy}><Text style={styles.rowTitle}>{control.label}</Text><Text style={styles.rowDetail}>{control.detail}</Text></View>
             <Switch
@@ -46,6 +70,7 @@ export const CardSettingsScreen = (): React.JSX.Element => {
               thumbColor={AppColors.text}
             />
           </View>
+          </React.Fragment>
         ))}
       </View>
       <View style={styles.panel}>

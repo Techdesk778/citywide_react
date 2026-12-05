@@ -1,3 +1,9 @@
+// API INTEGRATION:
+// Replace CREDIT_LIMIT and CARD_TRANSACTIONS with:
+// GET /credit/limits, GET /cards/{cardId}, and GET /cards/{cardId}/transactions.
+// Example:
+// const limit = await apiRequest('/credit/limits');
+// const transactions = await apiRequest(`/cards/${cardId}/transactions?limit=20`);
 export const CREDIT_LIMIT = 2_500_000;
 
 export const CREDIT_STEPS = [

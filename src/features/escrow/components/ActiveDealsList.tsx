@@ -21,6 +21,13 @@ export const ActiveDealsList = ({
   deals,
   onPressAction,
 }: ActiveDealsListProps): React.JSX.Element => {
+  // API INTEGRATION:
+  // onPressAction receives a server deal item. Pass only { dealId, mode } in the
+  // route. Example:
+  // onPressAction={(deal) => router.push({
+  //   pathname: '/escrow/[dealId]',
+  //   params: { dealId: deal.id, mode: 'deal' },
+  // })}
   const { width } = useWindowDimensions();
   const isWide = width >= 860;
 

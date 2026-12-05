@@ -9,6 +9,13 @@ import { CreditFlowPage } from '../components/CreditFlowPage';
 import { styles } from '../styles/CreditFlow.styles';
 
 export const CreditDashboardScreen = (): React.JSX.Element => {
+  // API INTEGRATION:
+  // GET /credit/cards/me and /credit/limit-requests for server-owned state.
+  // Screen handoff example:
+  // router.push({
+  //   pathname: '/creditflow/request',
+  //   params: { cardId: card.id, source: 'higher-limit' },
+  // });
   const { width } = useWindowDimensions();
   const hasRequestedCard = useAppSelector((state) => state.creditFlow.hasRequestedCard);
   const hasActiveCard = useAppSelector((state) => state.creditFlow.hasActiveCard);
@@ -19,6 +26,13 @@ export const CreditDashboardScreen = (): React.JSX.Element => {
   const [limitConfirmation, setLimitConfirmation] = useState('');
 
   const submitHigherLimitRequest = (): void => {
+    // API INTEGRATION: POST /credit/limit-requests.
+    // Example:
+    // const request = await apiRequest('/credit/limit-requests', {
+    //   method: 'POST',
+    //   body: { requestedLimit: amount },
+    //   idempotencyKey: crypto.randomUUID(),
+    // });
     const amount = Number(requestedLimit);
     if (!Number.isSafeInteger(amount) || amount <= CREDIT_LIMIT) {
       setLimitError(`Enter an amount above your current ${formatNaira(CREDIT_LIMIT)} limit.`);

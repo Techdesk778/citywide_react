@@ -8,6 +8,12 @@ import { ProfilePage } from '../components/ProfilePage';
 import { styles } from '../styles/Profile.styles';
 
 export const ProfileScreen = (): React.JSX.Element => {
+  // API INTEGRATION:
+  // Load GET /users/me and merge server KYC/card status here.
+  // Example:
+  // const profile = await apiRequest('/users/me');
+  // const kyc = await apiRequest('/kyc/status');
+  // router.push({ pathname: '/profile/settings', params: { profileVersion: kyc.updatedAt } });
   const user = useAppSelector((state) => state.auth.currentUser);
   const verification = useAppSelector((state) => state.creditFlow.verification);
   const hasActiveCard = useAppSelector((state) => state.creditFlow.hasActiveCard);

@@ -15,6 +15,11 @@ interface AccountPageProps {
 }
 
 const navigateToRoute = (key: RouteKey): void => {
+  // API INTEGRATION:
+  // Navigation should carry IDs only. Screens fetch:
+  // /accounts/me, /escrow/deals/{dealId}, /cards/me, or /users/me.
+  // Example:
+  // router.push({ pathname: '/account', params: { accountId: account.id } });
   if (key === 'home') router.push('/home');
   else if (key === 'escrow') router.push('/escrow');
   else if (key === 'creditCard') router.push('/creditflow');

@@ -1,6 +1,17 @@
 import type { ComponentProps } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 
+// API INTEGRATION:
+// Load profile fields from GET /users/me and preferences from
+// GET /users/me/preferences. Update one option with
+// PATCH /users/me/preferences/{key}.
+// Example:
+// await apiRequest(`/users/me/preferences/${key}`, {
+//   method: 'PATCH',
+//   body: { enabled },
+//   idempotencyKey: crypto.randomUUID(),
+// });
+
 type ProfileIconName = ComponentProps<typeof Ionicons>['name'];
 
 export type ProfilePreferenceKey =

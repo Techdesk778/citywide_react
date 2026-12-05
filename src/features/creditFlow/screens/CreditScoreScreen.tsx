@@ -30,6 +30,17 @@ const verificationItems: { key: VerificationStep; label: string }[] = [
 ];
 
 export const CreditScoreScreen = (): React.JSX.Element => {
+  // API INTEGRATION:
+  // Load GET /kyc/status, GET /credit/score, and GET /credit/card-requests.
+  // Example route handoffs:
+  // router.push({
+  //   pathname: '/creditflow/verify',
+  //   params: { requestId: request.id, returnTo: 'score' },
+  // });
+  // router.push({
+  //   pathname: '/creditflow/settings',
+  //   params: { cardId: card.id },
+  // });
   const { fromVerification } = useLocalSearchParams<{ fromVerification?: string }>();
   const { width } = useWindowDimensions();
   const dispatch = useAppDispatch();
@@ -122,13 +133,21 @@ export const CreditScoreScreen = (): React.JSX.Element => {
               {approvalDisplay.label}
             </Text>
             {approvalStatus === 'pending' ? (
-              <Pressable
-                accessibilityRole="button"
-                onPress={() => dispatch(approveCreditCard())}
-                style={styles.approvalDemoButton}
-              >
-                <Text style={styles.approvalDemoText}>Approve request (demo)</Text>
-              </Pressable>
+              <>
+                {/* API INTEGRATION: remove this demo approval control.
+                 Example approval status refresh:
+                 const request = await apiRequest(`/credit/card-requests/${requestId}`);
+                 dispatch(setCreditRequestStatus(request.status));
+                 Production approval decisions belong on a secured server.
+                */}
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() => dispatch(approveCreditCard())}
+                  style={styles.approvalDemoButton}
+                >
+                  <Text style={styles.approvalDemoText}>Approve request (demo)</Text>
+                </Pressable>
+              </>
             ) : null}
           </View>
         </View>

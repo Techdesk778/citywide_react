@@ -17,6 +17,14 @@ const verificationSteps = [
 ] as const;
 
 export const VerifyAccountScreen = (): React.JSX.Element => {
+  // API INTEGRATION:
+  // GET /kyc/status on mount. POST BVN, NIN, address, and document endpoints.
+  // Screen handoff example:
+  // const status = await apiRequest('/kyc/status');
+  // router.replace({
+  //   pathname: '/creditflow/score',
+  //   params: { kycStatus: status.status, returnTo: 'score' },
+  // });
   const { returnTo } = useLocalSearchParams<{ returnTo?: string }>();
   const returnToScore = returnTo === 'score';
   const dispatch = useAppDispatch();
@@ -31,6 +39,12 @@ export const VerifyAccountScreen = (): React.JSX.Element => {
   const [billName, setBillName] = useState('');
 
   const verifyBvn = (): void => {
+    // API INTEGRATION: POST /kyc/bvn-verifications.
+    // Example:
+    // const result = await submitBvn({ bvn: bvn.trim() }, accessToken);
+    // if (result.status === 'verified') {
+    //   dispatch(completeVerificationStep('bvn'));
+    // }
     if (!/^\d{11}$/.test(bvn.trim())) {
       Alert.alert('Check your BVN', 'Enter the 11-digit BVN to continue.');
       return;
@@ -39,6 +53,12 @@ export const VerifyAccountScreen = (): React.JSX.Element => {
   };
 
   const verifyNin = (): void => {
+    // API INTEGRATION: POST /kyc/nin-verifications.
+    // Example:
+    // const result = await submitNin({ nin: nin.trim() }, accessToken);
+    // if (result.status === 'verified') {
+    //   dispatch(completeVerificationStep('nin'));
+    // }
     if (!/^\d{11}$/.test(nin.trim())) {
       Alert.alert('Check your NIN', 'Enter the 11-digit NIN to continue.');
       return;
@@ -69,6 +89,13 @@ export const VerifyAccountScreen = (): React.JSX.Element => {
       }
 
       setBillName(file.name);
+      // API INTEGRATION: upload with multipart POST /kyc/documents.
+      // Example:
+      // const upload = await apiClient.upload('/kyc/documents', file);
+      // const result = await apiClient.post('/kyc/utility-bill-verifications', {
+      //   documentId: upload.id,
+      // });
+      // Dispatch completion only after the server verifies and returns an approval status.
       dispatch(completeVerificationStep('utilityBill'));
     } catch (error) {
       Alert.alert(

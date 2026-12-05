@@ -14,6 +14,25 @@ export const RequestCardScreen = (): React.JSX.Element => {
   const [city, setCity] = useState('Victoria Island, Lagos');
 
   const continueToVerification = (): void => {
+    // API INTEGRATION:
+    // POST /credit/card-delivery-details, then GET /kyc/status.
+    // Example:
+    // await apiRequest('/credit/card-delivery-details', {
+    //   method: 'POST',
+    //   body: { recipient, phone, address, city },
+    //   idempotencyKey: crypto.randomUUID(),
+    // });
+    // const kyc = await apiRequest('/kyc/status');
+    // Example: submit address and recipient details only after account verification.
+    // Screen handoff example:
+    // router.push({
+    //   pathname: '/creditflow/verify',
+    //   params: {
+    //     requestId: cardRequest.id,
+    //     deliveryAddressId: delivery.id,
+    //     returnTo: 'request',
+    //   },
+    // });
     if (hasActiveCard) {
       router.push('/creditflow/approval');
       return;

@@ -15,6 +15,11 @@ import { store } from "@/core/store";
 void SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout(): React.JSX.Element {
+  // API INTEGRATION: restore the authenticated session from secure storage.
+  // Example:
+  // const session = await secureSessionStore.get();
+  // await apiClient.restoreSession(session);
+  // use a protected-route layout to redirect unauthenticated users to /login.
   return (
     <Provider store={store}>
       <RootLayoutContent />

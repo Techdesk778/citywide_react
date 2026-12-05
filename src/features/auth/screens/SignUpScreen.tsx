@@ -23,6 +23,21 @@ import { getMockSignUpValidationError } from '../data/authValidation';
 import { DEMO_CARD_LAST_FOUR } from '@/shared/data/demoAccount';
 
 export const SignUpScreen = (): React.JSX.Element => {
+  // API INTEGRATION:
+  // const session = await register({
+  //   firstName: form.firstName,
+  //   lastName: form.lastName,
+  //   email: form.email,
+  //   phoneNumber: form.phoneNumber,
+  //   password,
+  //   agreedToTerms: form.agreedToTerms,
+  // });
+  // Example screen handoff:
+  // await secureSessionStore.save(session);
+  // router.replace({
+  //   pathname: '/creditflow/request',
+  //   params: { userId: session.userId, nextStep: 'kyc' },
+  // });
   const dispatch = useAppDispatch();
   const { width } = useWindowDimensions();
   const isWideScreen = width >= 960;
@@ -53,6 +68,15 @@ export const SignUpScreen = (): React.JSX.Element => {
   };
 
   const handleCreateAccount = (): void => {
+    // API INTEGRATION: replace mock validation and setMockUser.
+    // Example:
+    // const session = await apiClient.post('/auth/register', {
+    //   ...form,
+    //   password,
+    //   termsAccepted: form.agreedToTerms,
+    // });
+    // await secureSessionStore.save(session);
+    // dispatch(setAuthenticatedUser(session.user));
     const validationError = getMockSignUpValidationError(form, password, confirmPassword);
     if (validationError) {
       Alert.alert('Check your account details', validationError);

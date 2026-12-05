@@ -10,6 +10,18 @@ import { styles } from '../styles/CreditFlow.styles';
 export const CreditLimitScreen = (): React.JSX.Element => {
   const dispatch = useAppDispatch();
   const submitRequest = (): void => {
+    // API INTEGRATION: replace local completion with POST /credit/card-requests.
+    // Example:
+    // const request = await apiClient.post('/credit/card-requests', {
+    //   limit: CREDIT_LIMIT,
+    //   idempotencyKey,
+    // });
+    // dispatch(setCreditRequestStatus(request.status));
+    // Screen handoff example:
+    // router.push({
+    //   pathname: '/creditflow/approval',
+    //   params: { requestId: request.id, status: request.status },
+    // });
     dispatch(completeCardRequest());
     router.push('/creditflow/approval');
   };

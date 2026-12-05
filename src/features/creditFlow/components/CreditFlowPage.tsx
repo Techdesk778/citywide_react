@@ -15,6 +15,13 @@ interface CreditFlowPageProps {
 }
 
 const navigateToRoute = (key: RouteKey): void => {
+  // API INTEGRATION:
+  // Cross-feature navigation should pass opaque cardId/requestId values only.
+  // Example:
+  // router.push({
+  //   pathname: '/creditflow/score',
+  //   params: { requestId: request.id, cardId: card.id },
+  // });
   if (key === 'home') router.push('/home');
   else if (key === 'escrow') router.push('/escrow');
   else if (key === 'account') router.push('/account');

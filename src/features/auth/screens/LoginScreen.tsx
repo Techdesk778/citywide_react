@@ -38,6 +38,20 @@ export const LoginScreen = (): React.JSX.Element => {
   };
 
   const handleSignIn = (): void => {
+    // API INTEGRATION: replace getMockLoginValidationError and setMockUser.
+    // Example:
+    // const session = await apiClient.post('/auth/login', {
+    //   identifier: form.method === 'email' ? form.email : form.phoneNumber,
+    //   password,
+    // });
+    // await secureSessionStore.save(session);
+    // dispatch(setAuthenticatedUser(session.user));
+    // Clear password before leaving this screen.
+    // Screen handoff example:
+    // router.replace({
+    //   pathname: '/home',
+    //   params: { sessionVersion: session.refreshVersion },
+    // });
     const validationError = getMockLoginValidationError(
       form.method,
       form.email,

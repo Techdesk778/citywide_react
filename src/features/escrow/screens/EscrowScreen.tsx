@@ -35,6 +35,13 @@ import { CompletedDealsList } from '../components/CompletedDealsList';
 import { DisputeDealsList } from '../components/DisputeDeals';
 
 export const EscrowScreen = (): React.JSX.Element => {
+  // API INTEGRATION:
+  // GET /escrow/deals?status=active&cursor=&limit=20 on mount and tab/search changes.
+  // Screen handoff example:
+  // router.push({
+  //   pathname: '/escrow/[dealId]',
+  //   params: { dealId: deal.id, mode: 'deal' },
+  // });
   const dispatch = useAppDispatch();
   const activeTab = useAppSelector((state) => state.app.activeEscrowTab);
   const searchQuery = useAppSelector((state) => state.app.escrowSearchQuery);

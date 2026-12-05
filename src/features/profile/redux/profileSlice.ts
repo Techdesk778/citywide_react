@@ -1,4 +1,9 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+
+// API INTEGRATION:
+// Preferences should be hydrated from GET /users/me/preferences.
+// Each toggle should call PATCH /users/me/preferences/{key}, then dispatch
+// setProfilePreferences(serverPayload) only after the server response.
 import type { ProfilePreferenceKey } from '../data/profileData';
 
 type ProfilePreferences = Record<ProfilePreferenceKey, boolean>;

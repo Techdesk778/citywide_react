@@ -1,3 +1,13 @@
+// API INTEGRATION:
+// INITIAL_NEW_ESCROW_FORM is client draft state only.
+// On submit call POST /escrow/quotes, then POST /escrow/deals with
+// quoteId and idempotencyKey. Pass only the returned dealId to detail screens.
+// Example:
+// const deal = await apiRequest('/escrow/deals', {
+//   method: 'POST',
+//   body: { form, quoteId },
+//   idempotencyKey: crypto.randomUUID(),
+// });
 export type EscrowDealKind = 'domestic' | 'international';
 export type EscrowRole = 'buyer' | 'seller';
 export type EscrowCurrency = 'NGN' | 'USD' | 'EUR' | 'GBP' | 'CNY';

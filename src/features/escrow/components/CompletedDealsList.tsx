@@ -16,6 +16,10 @@ export const CompletedDealsList = ({
   deals,
   onViewReceipt,
 }: CompletedDealsListProps): React.JSX.Element => {
+  // API INTEGRATION:
+  // onViewReceipt receives an authoritative deal. The receipt/download endpoint
+  // should be fetched on the destination screen:
+  // GET /escrow/deals/{dealId}/receipt.
   if (deals.length === 0) {
     return (
       <View style={styles.emptyBox}>

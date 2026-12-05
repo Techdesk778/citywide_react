@@ -61,6 +61,14 @@ function DetailRow({ label, value }: { label: string; value: string }): React.JS
 }
 
 export function EscrowDealDetailScreen(): React.JSX.Element {
+  // API INTEGRATION:
+  // Read dealId and mode from route params, then GET /escrow/deals/{dealId}.
+  // Example screen handoff back to the list:
+  // const deal = await apiRequest(`/escrow/deals/${dealId}`);
+  // router.replace({
+  //   pathname: '/escrow',
+  //   params: { refreshedDealId: deal.id, status: deal.status },
+  // });
   const { dealId: rawDealId, mode: rawMode } = useLocalSearchParams<{
     dealId?: string | string[];
     mode?: string | string[];
@@ -89,6 +97,15 @@ export function EscrowDealDetailScreen(): React.JSX.Element {
   };
 
   const submitDispute = (): void => {
+    // API INTEGRATION:
+    // POST /escrow/deals/{dealId}/disputes.
+    // Example:
+    // const dispute = await apiRequest(`/escrow/deals/${dealId}/disputes`, {
+    //   method: 'POST',
+    //   body: { reason: disputeReason, details: disputeDetails, evidenceIds: [] },
+    //   idempotencyKey: crypto.randomUUID(),
+    // });
+    // dispatch(replaceEscrowDeal(dispute));
     if (!deal || (!disputeReason && !disputeDetails.trim())) return;
     dispatch(fileEscrowDealDispute({
       id: deal.id,

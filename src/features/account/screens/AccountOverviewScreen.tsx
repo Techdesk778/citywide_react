@@ -9,6 +9,16 @@ import { styles } from '../styles/Account.styles';
 import { useAppSelector } from '@/core/reduxHooks';
 
 export const AccountOverviewScreen = (): React.JSX.Element => {
+  // API INTEGRATION:
+  // const [balance, transactions] = await Promise.all([
+  //   apiRequest('/accounts/me/balance'),
+  //   apiRequest('/accounts/me/transactions?limit=4'),
+  // ]);
+  // Screen handoff example:
+  // router.push({
+  //   pathname: '/account/transaction/[transactionId]',
+  //   params: { transactionId: transaction.id },
+  // });
   const [bank, setBank] = useState('');
   const [accountNumber, setAccountNumber] = useState('');
   const [amount, setAmount] = useState('');
@@ -19,6 +29,11 @@ export const AccountOverviewScreen = (): React.JSX.Element => {
     <AccountPage title="Account overview" subtitle="Send, receive and track your money.">
       <View style={styles.panel}>
         <Text style={styles.balanceLabel}>CITYWIDE NAIRA WALLET</Text>
+        {/* API INTEGRATION: GET /accounts/me/balance. Refresh after each ledger event.
+            Example:
+            const balance = await getWalletBalance(accessToken);
+            setWalletBalance(balance);
+        */}
         <Text style={styles.balance}>{formatAccountNaira(ACCOUNT_BALANCE)}.00</Text>
         <Text style={styles.details}>Account {ACCOUNT_NUMBER} · Tier 2</Text>
         <Text style={styles.details}>In ₦800,000 this month · Out ₦161,500</Text>
@@ -41,10 +56,24 @@ export const AccountOverviewScreen = (): React.JSX.Element => {
         <TextInput value={accountNumber} onChangeText={setAccountNumber} placeholder="0000000000" placeholderTextColor="#6B7280" keyboardType="number-pad" style={styles.field} />
         <Text style={styles.fieldLabel}>Amount (₦)</Text>
         <TextInput value={amount} onChangeText={setAmount} placeholder="0.00" placeholderTextColor="#6B7280" keyboardType="decimal-pad" style={styles.field} />
+        {/* API INTEGRATION: POST /payments/transfers with an idempotency key.
+            Example:
+            const transfer = await createTransfer(
+              { bankCode, accountNumber, amount: Number(amount) },
+              crypto.randomUUID(),
+              accessToken,
+            );
+            navigateToTransferStatus(transfer.id);
+        */}
         <Pressable onPress={() => Alert.alert('Coming soon')} style={styles.button}><Text style={styles.buttonText}>Send money</Text></Pressable>
       </View>
       <View style={styles.panel}>
         <Text style={styles.panelTitle}>Recent transactions</Text>
+        {/* API INTEGRATION: GET /accounts/me/transactions?cursor=&limit=4.
+            Example:
+            const page = await getTransactions(accessToken, nextCursor);
+            setTransactions(page.items);
+        */}
         {recentTransactions.map((transaction) => (
           <AccountTransactionRow
             key={transaction.id}

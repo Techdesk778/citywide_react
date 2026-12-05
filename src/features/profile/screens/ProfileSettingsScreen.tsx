@@ -9,6 +9,15 @@ import { setProfilePreference } from '../redux/profileSlice';
 import { styles } from '../styles/Profile.styles';
 
 export const ProfileSettingsScreen = (): React.JSX.Element => {
+  // API INTEGRATION:
+  // On change call PATCH /users/me/security-preferences or /notifications/preferences.
+  // Example:
+  // await apiRequest('/users/me/preferences', {
+  //   method: 'PATCH',
+  //   body: { key: option.key, enabled },
+  //   idempotencyKey: crypto.randomUUID(),
+  // });
+  // Reconcile Redux and UI from the server response, then router.back().
   const dispatch = useAppDispatch();
   const preferences = useAppSelector((state) => state.profile.preferences);
   const sections = ['Security', 'Notifications'] as const;

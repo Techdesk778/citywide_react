@@ -14,6 +14,12 @@ const authSlice = createSlice({
   name: 'auth',
   initialState,
   reducers: {
+    // API INTEGRATION: replace setMockUser with setAuthenticatedUser.
+    // Store only server-validated profile/session metadata in Redux.
+    // Example:
+    // setAuthenticatedUser(state, action: PayloadAction<UserProfile>) {
+    //   state.currentUser = action.payload;
+    // }
     setMockUser(state, action: PayloadAction<UserProfile>) {
       state.currentUser = action.payload;
     },

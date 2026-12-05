@@ -8,9 +8,21 @@ import { CreditFlowPage } from '../components/CreditFlowPage';
 import { styles } from '../styles/CreditFlow.styles';
 
 export const CreditApprovalScreen = (): React.JSX.Element => {
+  // API INTEGRATION: poll or subscribe to GET /credit/card-requests/{requestId}.
+  // Example:
+  // const request = await apiRequest(`/credit/card-requests/${requestId}`);
+  // dispatch(setCreditRequestStatus(request.status));
+  // Do not determine approval status from a demo/local Redux flag.
   const isApproved = useAppSelector((state) => state.creditFlow.approvalStatus === 'approved');
 
   const viewCreditScore = (): void => {
+    // API INTEGRATION:
+    // Refresh GET /credit/card-requests/{requestId} and GET /credit/cards/me.
+    // Then pass cardId/requestId to the score screen:
+    // router.replace({
+    //   pathname: '/creditflow/score',
+    //   params: { cardId: card.id, requestId: request.id },
+    // });
     router.replace('/creditflow/score');
   };
 

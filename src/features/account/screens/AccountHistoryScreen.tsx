@@ -26,6 +26,13 @@ const filters: { key: AccountTransactionFilter; label: string }[] = [
 ];
 
 export const AccountHistoryScreen = (): React.JSX.Element => {
+  // API INTEGRATION:
+  // GET /accounts/me/transactions?cursor=&filter=&limit=20.
+  // Example screen handoff:
+  // router.push({
+  //   pathname: '/account/transaction/[transactionId]',
+  //   params: { transactionId: transaction.id, source: 'wallet' },
+  // });
   const dispatch = useAppDispatch();
   const filter = useAppSelector((state) => state.account.transactionFilter);
   const createdDeals = useAppSelector((state) => state.escrow.deals);
@@ -40,6 +47,14 @@ export const AccountHistoryScreen = (): React.JSX.Element => {
   );
 
   const printStatement = async (): Promise<void> => {
+    // API INTEGRATION: generate statements from server ledger data:
+    // GET /accounts/me/statements?from=&to=&format=pdf.
+    // Example:
+    // const statement = await apiRequest('/accounts/me/statements', {
+    //   method: 'POST',
+    //   body: { from, to, format: 'pdf' },
+    // });
+    // await Print.printAsync({ uri: statement.downloadUrl });
     setPrinting(true);
     try {
       const html = createTransactionStatementHtml(allTransactions);

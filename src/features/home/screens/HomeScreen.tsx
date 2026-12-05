@@ -19,6 +19,17 @@ import { useAppSelector } from '@/core/reduxHooks';
 const WIDE_BREAKPOINT = 768;
 
 export const HomeScreen = (): React.JSX.Element => {
+  // API INTEGRATION:
+  // Load server-owned profile, card summary, balance, and active escrow data here.
+  // Example:
+  // const [profile, wallet, card, escrowDeals] = await Promise.all([
+  //   apiRequest('/users/me'),
+  //   apiRequest('/accounts/me/balance'),
+  //   apiRequest('/accounts/me/card-summary'),
+  //   apiRequest('/escrow/deals?status=active'),
+  // ]);
+  // Pass IDs to child screens using typed route params:
+  // router.push({ pathname: '/escrow/[dealId]', params: { dealId } });
   const { width } = useWindowDimensions();
   const wide = width >= WIDE_BREAKPOINT;
   const selectedRoute = useAppSelector((state) => state.app.activeHomeRoute);
@@ -32,6 +43,14 @@ export const HomeScreen = (): React.JSX.Element => {
   ).length;
 
   const addCash = (
+    // API INTEGRATION: POST /payments/funding-intents.
+    // Example:
+    // const funding = await createFundingIntent(
+    //   { amount: selectedAmount },
+    //   crypto.randomUUID(),
+    //   accessToken,
+    // );
+    // openFundingCheckout(funding);
     <AddCash
       presets={cashPresets}
       comingSoon

@@ -16,6 +16,13 @@ interface ProfilePageProps {
 }
 
 const navigateToRoute = (key: RouteKey): void => {
+  // API INTEGRATION:
+  // Pass userId/profileVersion to a destination only when needed.
+  // Example:
+  // router.push({
+  //   pathname: '/profile/settings',
+  //   params: { profileVersion: profile.updatedAt },
+  // });
   if (key === 'home') router.push('/home');
   else if (key === 'escrow') router.push('/escrow');
   else if (key === 'account') router.push('/account');

@@ -1,5 +1,14 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
+// API INTEGRATION:
+// Replace demo booleans and approval status with server-owned payloads:
+// GET /kyc/status, GET /credit/cards/me, and GET /credit/card-requests/{requestId}.
+// Example Redux action from an API response:
+// setCreditSnapshot(state, action: PayloadAction<CreditSnapshot>) {
+//   state.hasActiveCard = action.payload.cardStatus === 'active';
+//   state.approvalStatus = action.payload.requestStatus;
+// }
+
 interface CreditFlowState {
   hasActiveCard: boolean;
   hasRequestedCard: boolean;

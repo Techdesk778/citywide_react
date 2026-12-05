@@ -131,6 +131,15 @@ export function CreateEscrowSteps({
     const loadExchangeRates = async (): Promise<void> => {
       try {
         // TODO(api): Replace the client-side FX request with a server-issued, timestamped quote.
+        // Example:
+        // const quote = await apiRequest<{ id: string; expiresAt: string }>(
+        //   '/escrow/quotes',
+        //   {
+        //     method: 'POST',
+        //     body: { baseCurrency: 'USD', targetCurrency: 'NGN' },
+        //   },
+        // );
+        // setEscrowQuote(quote);
         const response = await fetch("https://open.er-api.com/v6/latest/USD", {
           signal: controller.signal,
         });

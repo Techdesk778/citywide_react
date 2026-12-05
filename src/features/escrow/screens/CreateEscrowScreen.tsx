@@ -25,6 +25,15 @@ import {
 import { getEscrowStepError, isEscrowStepValid } from '../utils/createEscrow';
 
 export function CreateEscrowScreen(): React.JSX.Element {
+  // API INTEGRATION:
+  // POST /escrow/quotes, then POST /escrow/deals with quoteId and idempotencyKey.
+  // Screen handoff example:
+  // const deal = await apiRequest('/escrow/deals', { method: 'POST', body, idempotencyKey });
+  // dispatch(addEscrowDeal(deal));
+  // router.replace({
+  //   pathname: '/escrow/[dealId]',
+  //   params: { dealId: deal.id, mode: 'deal' },
+  // });
   const dispatch = useAppDispatch();
   const [form, setForm] = useState<NewEscrowForm>(INITIAL_NEW_ESCROW_FORM);
   const [step, setStep] = useState(1);
@@ -43,6 +52,17 @@ export function CreateEscrowScreen(): React.JSX.Element {
     if (step === ESCROW_TOTAL_STEPS) {
       dispatch(setActiveEscrowTab('active'));
       dispatch(setEscrowSearchQuery(''));
+      // API INTEGRATION: POST /escrow/deals with an idempotency key.
+      // Example:
+      // const quote = await apiClient.post('/escrow/quotes', {
+      //   amount: form.amount,
+      //   currency: form.currency,
+      // });
+      // const deal = await apiClient.post('/escrow/deals', {
+      //   ...form,
+      //   quoteId: quote.id,
+      // }, { idempotencyKey });
+      // dispatch(addEscrowDeal(deal));
       // TODO(api): Create the escrow remotely and hydrate the returned deal into Redux.
       dispatch(addEscrowDeal({
         id: nanoid(),

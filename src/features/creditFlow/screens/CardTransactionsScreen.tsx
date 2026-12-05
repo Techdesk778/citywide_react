@@ -5,7 +5,15 @@ import { CARD_TRANSACTIONS, formatNaira } from '../data/creditFlowData';
 import { CreditFlowPage } from '../components/CreditFlowPage';
 import { styles } from '../styles/CreditFlow.styles';
 
-export const CardTransactionsScreen = (): React.JSX.Element => (
+export const CardTransactionsScreen = (): React.JSX.Element => {
+  // API INTEGRATION:
+  // GET /cards/{cardId}/transactions?cursor=&limit=20.
+  // Example handoff to transaction details:
+  // router.push({
+  //   pathname: '/creditflow/transactions/[transactionId]',
+  //   params: { cardId, transactionId: transaction.id },
+  // });
+  return (
   <CreditFlowPage title="Card transactions" subtitle="Everything you have spent on your Citywide credit card." backLabel="Back to credit score" onBack={() => router.push('/creditflow/score')}>
     <View style={styles.panel}>
       <View style={styles.row}><View style={styles.rowCopy}><Text style={styles.rowDetail}>Spent this cycle</Text><Text style={styles.rowTitle}>{formatNaira(260_000)}</Text></View></View>
@@ -23,4 +31,5 @@ export const CardTransactionsScreen = (): React.JSX.Element => (
       <Pressable onPress={() => router.push('/creditflow/settings')} style={styles.buttonSecondary}><Text style={styles.buttonText}>Card settings</Text></Pressable>
     </View>
   </CreditFlowPage>
-);
+  );
+};

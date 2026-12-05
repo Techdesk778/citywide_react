@@ -14,6 +14,13 @@ export const DisputeDealsList = ({
   disputes,
   onOpenDispute,
 }: DisputeDealsListProps): React.JSX.Element => {
+  // API INTEGRATION:
+  // onOpenDispute should pass disputeId/dealId only.
+  // Example:
+  // router.push({
+  //   pathname: '/escrow/[dealId]',
+  //   params: { dealId: dispute.dealId, disputeId: dispute.id, mode: 'review' },
+  // });
   if (disputes.length === 0) {
     return (
       <View style={styles.emptyBox}>
