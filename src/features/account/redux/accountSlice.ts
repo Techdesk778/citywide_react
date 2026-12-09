@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import type { AccountTransactionFilter } from '../data/accountData';
+import { ACCOUNT_BALANCE, type AccountTransactionFilter } from '../data/accountData';
 
 // API INTEGRATION:
 // TransactionFilter is UI-only. Transactions themselves should be loaded from
@@ -9,10 +9,12 @@ import type { AccountTransactionFilter } from '../data/accountData';
 // Example: GET /accounts/me and GET /accounts/me/transactions?cursor=&filter=.
 interface AccountState {
   transactionFilter: AccountTransactionFilter;
+  balance: number;
 }
 
 const initialState: AccountState = {
   transactionFilter: 'all',
+  balance: ACCOUNT_BALANCE,
 };
 
 const accountSlice = createSlice({
@@ -22,8 +24,14 @@ const accountSlice = createSlice({
     setTransactionFilter(state, action: PayloadAction<AccountTransactionFilter>) {
       state.transactionFilter = action.payload;
     },
+    debitAccountBalance(state, action: PayloadAction<number>) {
+      state.balance -= action.payload;
+    },
+    resetAccount() {
+      return initialState;
+    },
   },
 });
 
-export const { setTransactionFilter } = accountSlice.actions;
+export const { setTransactionFilter, debitAccountBalance, resetAccount } = accountSlice.actions;
 export default accountSlice.reducer;

@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity, useWindowDimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { AppColors } from '@/shared/theme/Colors';
 import type { DisputeDealItem } from '../data/escrowData';
@@ -21,6 +21,9 @@ export const DisputeDealsList = ({
   //   pathname: '/escrow/[dealId]',
   //   params: { dealId: dispute.dealId, disputeId: dispute.id, mode: 'review' },
   // });
+  const { width } = useWindowDimensions();
+  const isMobile = width < 600;
+
   if (disputes.length === 0) {
     return (
       <View style={styles.emptyBox}>
@@ -32,19 +35,19 @@ export const DisputeDealsList = ({
   return (
     <View style={styles.container}>
       {disputes.map((item) => (
-        <View key={item.id} style={styles.card}>
-          <View style={styles.leftGroup}>
+        <View key={item.id} style={[styles.card, isMobile && styles.mobileCard]}>
+          <View style={[styles.leftGroup, isMobile && styles.mobileLeftGroup]}>
             <View style={styles.iconBox}>
               <Ionicons name="alert-circle-outline" size={18} color={AppColors.dangerText} />
             </View>
-            <View style={styles.textBlock}>
-              <Text style={styles.title}>{item.title}</Text>
-              <Text style={styles.category}>{item.category}</Text>
-              <Text style={styles.reason}>{item.reason}</Text>
+            <View style={[styles.textBlock, isMobile && styles.mobileTextBlock]}>
+              <Text style={[styles.title, isMobile && styles.mobileCenteredText]}>{item.title}</Text>
+              <Text style={[styles.category, isMobile && styles.mobileCenteredText]}>{item.category}</Text>
+              <Text style={[styles.reason, isMobile && styles.mobileCenteredText]}>{item.reason}</Text>
             </View>
           </View>
 
-          <View style={styles.rightGroup}>
+          <View style={[styles.rightGroup, isMobile && styles.mobileRightGroup]}>
             <Text style={styles.amount}>{item.amount}</Text>
             <View style={[styles.badge, item.statusVariant === 'success' && styles.resolvedBadge]}>
               <Text style={[styles.badgeText, item.statusVariant === 'success' && styles.resolvedBadgeText]}>

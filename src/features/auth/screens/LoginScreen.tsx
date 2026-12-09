@@ -313,15 +313,6 @@ export const LoginScreen = (): React.JSX.Element => {
         </View>
       </ScrollView>
 
-      {/* Floating Support Chat FAB */}
-      <TouchableOpacity style={styles.fab} activeOpacity={0.85}>
-        <Ionicons
-          name="chatbubble-ellipses-outline"
-          size={22}
-          color={AppColors.text}
-        />
-        <View style={styles.fabOnlineDot} />
-      </TouchableOpacity>
     </SafeAreaView>
   );
 };

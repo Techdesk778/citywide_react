@@ -2,6 +2,7 @@ import { describe, expect, it } from '@jest/globals';
 import { INITIAL_NEW_ESCROW_FORM } from '@/features/escrow/data/createEscrow';
 import type { EscrowDeal } from '@/features/escrow/redux/escrowSlice';
 import { ACCOUNT_TRANSACTIONS } from './accountData';
+import type { CardTransaction } from '@/features/creditFlow/data/creditFlowData';
 import {
   filterAccountTransactions,
   findAccountTransaction,
@@ -50,5 +51,27 @@ describe('account transaction feed', () => {
       source: 'escrow',
       status: 'Escrow',
     });
+  });
+
+  it('includes credit-card repayments in the account transaction feed', () => {
+    const repayment: CardTransaction = {
+      id: 'repayment-1',
+      merchant: 'Credit card repayment',
+      category: 'Repayment',
+      date: 'Dec 3 · 16:40',
+      sortDate: '2026-12-03T16:40:00.000Z',
+      amount: 25_000,
+      status: 'Settled',
+      type: 'repayment',
+    };
+
+    expect(findAccountTransaction(getAccountTransactions([], [repayment]), 'credit-repayment-1'))
+      .toMatchObject({
+        name: 'Credit card repayment',
+        amount: 25_000,
+        direction: 'out',
+        status: 'Settled',
+        source: 'creditCard',
+      });
   });
 });

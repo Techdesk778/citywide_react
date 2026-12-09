@@ -13,14 +13,19 @@ import { router } from 'expo-router';
 import { SIGNUP_DATA } from '../data/signUpData';
 import { CustomTextInput } from '@/shared/components/CustomTextInput';
 import { CustomButton } from '@/shared/components/CustomButton';
-import { CitywideCreditCard } from '@/shared/components/CitywideCreditCard';
+import { CitywideCreditCard } from '@/features/creditCard/components/CitywideCreditCard';
 import { styles } from '../styles/SignUpScreen.styles';
 import { AppColors } from '@/shared/theme/Colors';
 import StaticAppBar from '@/shared/components/StaticAppBar';
 import { useAppDispatch } from '@/core/reduxHooks';
 import { setMockUser } from '../redux/authSlice';
+import { addNotification, clearNotifications } from '@/features/notifications/redux/notificationsSlice';
 import { getMockSignUpValidationError } from '../data/authValidation';
-import { DEMO_CARD_LAST_FOUR } from '@/shared/data/demoAccount';
+import { DEMO_CARD_DETAILS } from '@/features/creditCard/data/cardData';
+import { resetCreditFlow } from '@/features/creditFlow/redux/creditFlowSlice';
+import { resetCreditCard } from '@/features/creditCard/redux/creditCardSlice';
+import { clearPersistedKycSnapshot } from '@/features/kyc/services/kycPersistence';
+import { resetKyc } from '@/features/kyc/redux/kycSlice';
 
 export const SignUpScreen = (): React.JSX.Element => {
   // API INTEGRATION:
@@ -35,7 +40,7 @@ export const SignUpScreen = (): React.JSX.Element => {
   // Example screen handoff:
   // await secureSessionStore.save(session);
   // router.replace({
-  //   pathname: '/creditflow/request',
+  //   pathname: '/kyc/verify',
   //   params: { userId: session.userId, nextStep: 'kyc' },
   // });
   const dispatch = useAppDispatch();
@@ -67,7 +72,7 @@ export const SignUpScreen = (): React.JSX.Element => {
     setForm((current) => ({ ...current, phoneNumber: value.replace(/\D/g, '').slice(0, 10) }));
   };
 
-  const handleCreateAccount = (): void => {
+  const handleCreateAccount = async (): Promise<void> => {
     // API INTEGRATION: replace mock validation and setMockUser.
     // Example:
     // const session = await apiClient.post('/auth/register', {
@@ -76,6 +81,7 @@ export const SignUpScreen = (): React.JSX.Element => {
     //   termsAccepted: form.agreedToTerms,
     // });
     // await secureSessionStore.save(session);
+    // The register endpoint should enqueue an account-verification email on the server.
     // dispatch(setAuthenticatedUser(session.user));
     const validationError = getMockSignUpValidationError(form, password, confirmPassword);
     if (validationError) {
@@ -83,15 +89,39 @@ export const SignUpScreen = (): React.JSX.Element => {
       return;
     }
 
+    try {
+      await clearPersistedKycSnapshot();
+    } catch (error) {
+      Alert.alert(
+        'Unable to create account',
+        error instanceof Error ? error.message : 'Please try again.',
+      );
+      return;
+    }
+
+    dispatch(resetKyc());
+    dispatch(resetCreditFlow());
+    dispatch(resetCreditCard());
+    dispatch(clearNotifications());
     const firstName = form.firstName.trim();
     const lastName = form.lastName.trim();
     dispatch(setMockUser({
       firstName,
       lastName,
       initials: `${firstName.charAt(0)}${lastName.charAt(0)}`.toUpperCase(),
-      tier: 'Tier 2',
+      tier: 'Tier 1',
       email: form.email.trim(),
       phoneNumber: form.phoneNumber,
+    }));
+    dispatch(addNotification({
+      id: `signup-verify-${Date.now()}`,
+      title: 'Verify your account',
+      message: 'Click here to verify your account.',
+      actionLabel: 'Verify account',
+      actionRoute: '/kyc/verify',
+      category: 'security',
+      createdAt: new Date().toISOString(),
+      read: false,
     }));
     router.replace('/home');
   };
@@ -186,14 +216,14 @@ export const SignUpScreen = (): React.JSX.Element => {
               brandCode={SIGNUP_DATA.cardPreview.brandCode}
               cardLabel={SIGNUP_DATA.cardPreview.label}
               statusBadge={SIGNUP_DATA.cardPreview.statusBadge}
-              cardNumber={`••••  ••••  ••••  ${DEMO_CARD_LAST_FOUR}`}
+              cardNumber={`••••  ••••  ••••  ${DEMO_CARD_DETAILS.lastFour}`}
               cardholderLabel={SIGNUP_DATA.cardPreview.cardholderLabel}
               cardholderName={
                 `${form.firstName.trim()} ${form.lastName.trim()}`.trim().toUpperCase()
                 || SIGNUP_DATA.cardPreview.cardholderName
               }
               validThruLabel={SIGNUP_DATA.cardPreview.validThruLabel}
-              validThruValue={SIGNUP_DATA.cardPreview.validThruValue}
+              validThruValue={DEMO_CARD_DETAILS.expiryDate}
             />
 
             {/* Feature Boxes */}
@@ -354,7 +384,7 @@ export const SignUpScreen = (): React.JSX.Element => {
             {/* Submit Button */}
             <CustomButton
               title={SIGNUP_DATA.form.submitButtonText}
-              onPress={handleCreateAccount}
+              onPress={() => void handleCreateAccount()}
             />
 
             {/* Bottom Note */}
@@ -394,15 +424,6 @@ export const SignUpScreen = (): React.JSX.Element => {
         </View>
       </ScrollView>
 
-      {/* Floating Support Chat FAB */}
-      <TouchableOpacity style={styles.fab} activeOpacity={0.85}>
-        <Ionicons
-          name="chatbubble-ellipses-outline"
-          size={22}
-          color={AppColors.text}
-        />
-        <View style={styles.fabOnlineDot} />
-      </TouchableOpacity>
     </SafeAreaView>
   );
 };

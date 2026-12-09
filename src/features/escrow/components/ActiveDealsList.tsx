@@ -30,6 +30,7 @@ export const ActiveDealsList = ({
   // })}
   const { width } = useWindowDimensions();
   const isWide = width >= 860;
+  const isMobile = width < 600;
 
   const getBadgeStyle = (variant: ActiveDealItem['statusVariant']) => {
     switch (variant) {
@@ -73,10 +74,11 @@ export const ActiveDealsList = ({
               styles.dealCard,
               deal.isHighlighted && styles.dealCardHighlighted,
               isWide && styles.dealCardRow,
+              isMobile && styles.mobileDealCard,
             ]}
           >
             {/* Left Info */}
-            <View style={[styles.leftCol, isWide && styles.leftColWide]}>
+            <View style={[styles.leftCol, isWide && styles.leftColWide, isMobile && styles.mobileLeftCol]}>
               <View style={styles.iconBox}>
                 <Ionicons
                   name={
@@ -88,16 +90,16 @@ export const ActiveDealsList = ({
                   color={AppColors.textMuted}
                 />
               </View>
-              <View style={styles.titleBlock}>
-                <Text style={styles.dealTitle}>{deal.title}</Text>
-                <Text style={styles.dealCategory}>{deal.category}</Text>
-                <Text style={styles.dealHelper}>{deal.helperText}</Text>
+              <View style={[styles.titleBlock, isMobile && styles.mobileTitleBlock]}>
+                <Text style={[styles.dealTitle, isMobile && styles.mobileCenteredText]}>{deal.title}</Text>
+                <Text style={[styles.dealCategory, isMobile && styles.mobileCenteredText]}>{deal.category}</Text>
+                <Text style={[styles.dealHelper, isMobile && styles.mobileCenteredText]}>{deal.helperText}</Text>
               </View>
             </View>
 
             {/* Middle Amount + Progress */}
-            <View style={[styles.middleCol, isWide && styles.middleColWide]}>
-              <View style={styles.amountBadgeRow}>
+            <View style={[styles.middleCol, isWide && styles.middleColWide, isMobile && styles.mobileMiddleCol]}>
+              <View style={[styles.amountBadgeRow, isMobile && styles.mobileAmountBadgeRow]}>
                 <Text style={styles.amountText}>{deal.amount}</Text>
                 <View
                   style={[styles.statusPill, { backgroundColor: badgeStyle.bg }]}
@@ -131,6 +133,7 @@ export const ActiveDealsList = ({
                       <Text
                         style={[
                           styles.stepLabel,
+                          isMobile && styles.mobileCenteredText,
                           isActiveLabel && styles.stepLabelActive,
                         ]}
                       >
@@ -146,6 +149,7 @@ export const ActiveDealsList = ({
             <TouchableOpacity
               style={[
                 styles.actionBtn,
+                isMobile && styles.mobileActionBtn,
                 deal.actionVariant === 'primary'
                   ? styles.actionBtnPrimary
                   : styles.actionBtnSecondary,

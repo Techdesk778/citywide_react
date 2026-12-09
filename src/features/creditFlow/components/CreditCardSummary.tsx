@@ -3,18 +3,20 @@ import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { AppColors } from '@/shared/theme/Colors';
 import type { CreditCardSummaryProps } from '../data/types';
-import { formatNaira } from '../data/format';
+import { formatNaira } from '../data/creditFlowData';
 import { getUsageWidthStyle, styles } from '../styles/CreditCardSummary.styles';
 import { UsageTrend } from './UsageTrend';
 
 export const CreditCardSummary = ({
   data,
-  hasRequestedCard = false,
+  hasExistingLimit = false,
+  actionLabel,
   onRequestLimit,
   onViewCardInfo,
 }: CreditCardSummaryProps): React.JSX.Element => {
   const usagePercent = data.limit > 0 ? Math.min((data.used / data.limit) * 100, 100) : 0;
-  const isSettled = data.paymentStatus === 'settled';
+  const isSettled = hasExistingLimit && data.paymentStatus === 'settled';
+  const usageFillStyle = usagePercent >= 70 ? styles.progressFillHigh : undefined;
 
   return (
     <View style={styles.container}>
@@ -38,9 +40,23 @@ export const CreditCardSummary = ({
           <Text style={styles.cardName}>{data.cardName}</Text>
           <Text style={styles.cardTag}>CW</Text>
         </View>
-        <Text style={styles.cardNumber}>••••  ••••  ••••  {data.maskedNumber}</Text>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`View card details ending in ${data.maskedNumber}`}
+          onPress={onViewCardInfo}
+        >
+          <Text style={styles.cardNumber}>••••  ••••  ••••  {data.maskedNumber}</Text>
+        </Pressable>
         <Text style={styles.cardLabel}>AVAILABLE CREDIT</Text>
         <Text style={styles.availableAmount}>{formatNaira(data.available)}</Text>
+        <Text style={styles.cardLimitDetail}>
+          {data.limitLabel ?? 'Credit limit'}: {formatNaira(data.limit)}
+        </Text>
+        {data.requestedLimit ? (
+          <Text style={styles.cardLimitDetail}>
+            New limit requested: {formatNaira(data.requestedLimit)}
+          </Text>
+        ) : null}
       </View>
 
       <View style={styles.usageSection}>
@@ -49,7 +65,7 @@ export const CreditCardSummary = ({
           <Text style={styles.metricValue}>{formatNaira(data.used)} / {formatNaira(data.limit)}</Text>
         </View>
         <View style={styles.progressTrack}>
-          <View style={[styles.progressFill, getUsageWidthStyle(usagePercent)]} />
+          <View style={[styles.progressFill, usageFillStyle, getUsageWidthStyle(usagePercent)]} />
         </View>
         <View style={styles.metricRow}>
           <View>
@@ -64,9 +80,13 @@ export const CreditCardSummary = ({
       </View>
 
       <View style={[styles.paymentStatus, isSettled && styles.paymentStatusSettled]}>
-        <Text style={styles.statusTitle}>{isSettled ? 'Payment settled' : 'Payment pending'}</Text>
+        <Text style={styles.statusTitle}>
+          {hasExistingLimit ? isSettled ? 'Payment settled' : 'Payment pending' : 'No active credit balance'}
+        </Text>
         <Text style={styles.statusDetail}>
-          {formatNaira(data.paidBack)} paid back · {data.billingCycle}
+          {hasExistingLimit
+            ? `${formatNaira(data.paidBack)} paid back · ${data.billingCycle}`
+            : 'Your credit limit and usage will appear after approval.'}
         </Text>
       </View>
 
@@ -80,7 +100,11 @@ export const CreditCardSummary = ({
 
       <Pressable accessibilityRole="button" onPress={onRequestLimit} style={styles.limitButton}>
         <Text style={styles.limitButtonText}>
-          {hasRequestedCard ? 'Request a higher limit' : 'Request credit card'}
+          {actionLabel ?? (
+            hasExistingLimit
+              ? data.amountDue > 0 ? 'Repay now' : 'Request new limit'
+              : 'Request limit'
+          )}
         </Text>
       </Pressable>
     </View>

@@ -6,7 +6,7 @@ import { ArrowUp, ShieldCheck } from "lucide-react-native";
 import HeroSession from "./HeroSession";
 import AppText from "@/components/app-text";
 import { welcomeStyles } from "../styles/WelcomeScreen.styles";
-import { CitywideCreditCard } from "@/shared/components/CitywideCreditCard";
+import { CitywideCreditCard } from "@/features/creditCard/components/CitywideCreditCard";
 
 interface WelcomeScreenProps {
   welcomeTittle?: string;

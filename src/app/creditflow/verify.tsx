@@ -1,3 +1,3 @@
-import { VerifyAccountScreen } from '@/features/creditFlow/screens/VerifyAccountScreen';
+import { VerifyAccountScreen } from '@/features/kyc/screens/VerifyAccountScreen';
 
 export default VerifyAccountScreen;

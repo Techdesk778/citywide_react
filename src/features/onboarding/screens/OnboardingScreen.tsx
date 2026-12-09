@@ -101,7 +101,7 @@ export default function OnboardingScreen(): React.JSX.Element {
             color="rgba(18, 24, 27, 1)"
             iconTextColor="rgb(93, 189, 236)"
             contentText={
-              "Break free from predatory micro-lenders.\nAccess instant physical cards with pre-approved limits up to ₦2,500,000.00 and zero collateral requirements."
+              "Break free from predatory micro-lenders.\nComplete verification to receive a personalized demo credit limit."
             }
             badgeText="10% LOWEST GUARANTEE"
             actionText="Apply for Platinum Card"

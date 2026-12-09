@@ -1,0 +1,51 @@
+import { StyleSheet } from 'react-native';
+import { AppColors } from '@/shared/theme/Colors';
+
+export const styles = StyleSheet.create({
+  button: {
+    position: 'absolute',
+    right: 24,
+    zIndex: 100,
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: AppColors.primary,
+    justifyContent: 'center',
+    alignItems: 'center',
+    elevation: 6,
+    shadowColor: AppColors.primary,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.4,
+    shadowRadius: 8,
+  },
+  modalBackdrop: {
+    flex: 1,
+    justifyContent: 'flex-end',
+    paddingHorizontal: 16,
+    backgroundColor: 'rgba(15, 22, 38, 0.28)',
+  },
+  modalDismiss: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 },
+  chatPanel: {
+    overflow: 'hidden',
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: AppColors.border,
+    backgroundColor: AppColors.background,
+    elevation: 12,
+    shadowColor: '#000000',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.2,
+    shadowRadius: 14,
+  },
+  onlineDot: {
+    position: 'absolute',
+    top: 2,
+    right: 2,
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    backgroundColor: AppColors.success,
+    borderWidth: 2,
+    borderColor: AppColors.background,
+  },
+});

@@ -6,6 +6,7 @@ import {
   TextInput,
   TouchableOpacity,
   StatusBar,
+  useWindowDimensions,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { router, type Href } from 'expo-router';
@@ -43,6 +44,8 @@ export const EscrowScreen = (): React.JSX.Element => {
   //   params: { dealId: deal.id, mode: 'deal' },
   // });
   const dispatch = useAppDispatch();
+  const { width } = useWindowDimensions();
+  const isMobile = width < 600;
   const activeTab = useAppSelector((state) => state.app.activeEscrowTab);
   const searchQuery = useAppSelector((state) => state.app.escrowSearchQuery);
   const createdDeals = useAppSelector((state) => state.escrow.deals);
@@ -88,7 +91,7 @@ export const EscrowScreen = (): React.JSX.Element => {
       />
 
       {/* Top Navigation Header */}
-      <View style={styles.topNav}>
+      <View style={[styles.topNav, isMobile && styles.mobileTopNav]}>
         <View style={styles.breadcrumbRow}>
           <TouchableOpacity
             accessibilityRole="link"
@@ -122,21 +125,21 @@ export const EscrowScreen = (): React.JSX.Element => {
       </View>
 
       <ScrollView
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={[styles.scrollContent, isMobile && styles.mobileScrollContent]}
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.container}>
           {/* Title & New Escrow CTA */}
-          <View style={styles.pageHeaderRow}>
-            <View>
-              <AppText style={styles.pageTitle}>{ESCROW_HEADER_DATA.pageTitle}</AppText>
-              <AppText style={styles.pageSubtitle}>
+          <View style={[styles.pageHeaderRow, isMobile && styles.mobilePageHeaderRow]}>
+            <View style={isMobile && styles.mobilePageHeading}>
+              <AppText style={[styles.pageTitle, isMobile && styles.mobileCenteredText]}>{ESCROW_HEADER_DATA.pageTitle}</AppText>
+              <AppText style={[styles.pageSubtitle, isMobile && styles.mobileCenteredText]}>
                 {ESCROW_HEADER_DATA.pageSubtitle}
               </AppText>
             </View>
 
             <TouchableOpacity
-              style={styles.newEscrowBtn}
+              style={[styles.newEscrowBtn, isMobile && styles.mobileNewEscrowBtn]}
               activeOpacity={0.85}
               accessibilityRole="button"
               onPress={() => router.push('/escrow/create' as Href)}
@@ -149,14 +152,14 @@ export const EscrowScreen = (): React.JSX.Element => {
           </View>
 
           {createdDeals.length > 0 && (
-            <View style={styles.rolePreview}>
-              <View style={styles.rolePreviewCopy}>
+            <View style={[styles.rolePreview, isMobile && styles.mobileRolePreview]}>
+              <View style={[styles.rolePreviewCopy, isMobile && styles.mobileRolePreviewCopy]}>
                 <AppText style={styles.rolePreviewTitle}>Demo view</AppText>
                 <AppText style={styles.rolePreviewHint}>
                   Switch roles to preview the other party’s incoming escrow.
                 </AppText>
               </View>
-              <View style={styles.roleOptions}>
+              <View style={[styles.roleOptions, isMobile && styles.mobileRoleOptions]}>
                 {(['buyer', 'seller'] as const).map((role: EscrowRole) => (
                   <TouchableOpacity
                     key={role}
@@ -175,7 +178,7 @@ export const EscrowScreen = (): React.JSX.Element => {
           )}
 
           {/* 03, 01, 01 Summary Stat Cards */}
-          <View style={styles.statsGrid}>
+          <View style={[styles.statsGrid, isMobile && styles.mobileStatsGrid]}>
             {ESCROW_STATS_DATA.map((stat) => {
               const count = stat.id === 'active'
                 ? ACTIVE_DEALS_DATA.length + activeCreatedDeals.length
@@ -186,13 +189,13 @@ export const EscrowScreen = (): React.JSX.Element => {
                   : stat.id === 'transit'
                     ? 1 + createdDeals.filter((deal) => deal.status === 'shipped').length
                     : Number(stat.count);
-              return <EscrowStatCard key={stat.id} item={{ ...stat, count: String(count).padStart(2, '0') }} />;
+              return <EscrowStatCard key={stat.id} isMobile={isMobile} item={{ ...stat, count: String(count).padStart(2, '0') }} />;
             })}
           </View>
 
           {/* Your Deals Toolbar & Search */}
-          <View style={styles.dealsHeaderRow}>
-            <View style={styles.dealsTitleGroup}>
+          <View style={[styles.dealsHeaderRow, isMobile && styles.mobileDealsHeaderRow]}>
+            <View style={[styles.dealsTitleGroup, isMobile && styles.mobileDealsTitleGroup]}>
               <AppText style={styles.sectionTitle}>
                 {ESCROW_HEADER_DATA.sectionTitle}
               </AppText>
@@ -201,7 +204,7 @@ export const EscrowScreen = (): React.JSX.Element => {
               </AppText>
             </View>
 
-            <View style={styles.searchBox}>
+            <View style={[styles.searchBox, isMobile && styles.mobileSearchBox]}>
               <Ionicons name="search-outline" size={16} color={AppColors.textSubtle} />
               <TextInput
                 style={styles.searchInput}
@@ -214,7 +217,7 @@ export const EscrowScreen = (): React.JSX.Element => {
           </View>
 
           {/* Tabs: Active | Completed | Disputes */}
-          <View style={styles.tabsRow}>
+          <View style={[styles.tabsRow, isMobile && styles.mobileTabsRow]}>
             <TouchableOpacity
               style={[
                 styles.tabBtn,
@@ -297,7 +300,7 @@ export const EscrowScreen = (): React.JSX.Element => {
           )}
 
           {/* Bottom Guarantee Footer */}
-          <View style={styles.bottomBar}>
+          <View style={[styles.bottomBar, isMobile && styles.mobileBottomBar]}>
             <View style={styles.guaranteeRow}>
               <Ionicons
                 name="shield-checkmark-outline"

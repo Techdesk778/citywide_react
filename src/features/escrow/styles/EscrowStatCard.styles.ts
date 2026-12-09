@@ -35,4 +35,16 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     flexShrink: 1,
   },
+  mobileCard: {
+    flexGrow: 0,
+    flexShrink: 1,
+    flexBasis: 'auto',
+    width: '100%',
+    minWidth: 0,
+    alignSelf: 'stretch',
+    alignItems: 'center',
+    padding: 16,
+  },
+  mobileBottomRow: { flexDirection: 'column', alignItems: 'center', gap: 4 },
+  mobileCenteredText: { textAlign: 'center' },
 });

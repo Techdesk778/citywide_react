@@ -1,9 +1,8 @@
 import { createElement } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import { AppColors } from '@/shared/theme/Colors';
-import { DEMO_CARD_LAST_FOUR } from '@/shared/data/demoAccount';
 import type {
-  ActionItem, CashPreset, CreditCardSummaryData,
+  ActionItem, CashPreset,
   NavFooterItem, NavItem, PromoData,
 } from './types';
 
@@ -17,21 +16,6 @@ export const navItems: NavItem[] = [
 
 export const navFooter: Omit<NavFooterItem, 'onPress'> = {
   label: 'Contact us',
-};
-
-export const creditCard: CreditCardSummaryData = {
-  cardName: 'Citywide Black',
-  maskedNumber: DEMO_CARD_LAST_FOUR,
-  used: 184500,
-  available: 315500,
-  limit: 500000,
-  amountDue: 12400,
-  dueDate: 'Nov 28',
-  billingCycle: 'Nov 1 – Nov 30',
-  interestRate: 10,
-  paidBack: 12400,
-  paymentStatus: 'settled',
-  trend: [60, 80, 70, 100, 85, 128],
 };
 
 export const cashPresets: CashPreset[] = [

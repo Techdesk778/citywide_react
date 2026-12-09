@@ -23,7 +23,6 @@ export interface FooterColumn {
 export interface CitywideFooterProps {
   onPressLink?: (item: FooterLinkItem) => void;
   onPressSocial?: (platform: 'x' | 'linkedin' | 'instagram') => void;
-  onPressSupportChat?: () => void;
 }
 
 const PRODUCTS_COLUMN: FooterColumn = {
@@ -65,7 +64,6 @@ const COLUMNS: FooterColumn[] = [PRODUCTS_COLUMN, COMPANY_COLUMN, SUPPORT_COLUMN
 export const CitywideFooter = ({
   onPressLink,
   onPressSocial,
-  onPressSupportChat,
 }: CitywideFooterProps): React.JSX.Element => {
   const { width } = useWindowDimensions();
   const isWide = width >= 840;
@@ -245,15 +243,6 @@ export const CitywideFooter = ({
         </View>
       </View>
 
-      {/* Floating Support Bubble */}
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Open support chat"
-        onPress={onPressSupportChat}
-        style={({ pressed }) => [styles.chatFab, pressed && styles.chatFabPressed]}
-      >
-        <Text style={styles.chatFabIcon}>💬</Text>
-      </Pressable>
     </View>
   );
 };

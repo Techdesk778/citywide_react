@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Alert, Platform, Pressable, Text, View } from 'react-native';
+import { Alert, Platform, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import * as Print from 'expo-print';
 import { router } from 'expo-router';
@@ -34,10 +34,16 @@ export const AccountHistoryScreen = (): React.JSX.Element => {
   //   params: { transactionId: transaction.id, source: 'wallet' },
   // });
   const dispatch = useAppDispatch();
+  const { width } = useWindowDimensions();
+  const isMobile = width < 600;
   const filter = useAppSelector((state) => state.account.transactionFilter);
   const createdDeals = useAppSelector((state) => state.escrow.deals);
+  const creditTransactions = useAppSelector((state) => state.creditFlow.transactions);
   const [printing, setPrinting] = useState(false);
-  const allTransactions = useMemo(() => getAccountTransactions(createdDeals), [createdDeals]);
+  const allTransactions = useMemo(
+    () => getAccountTransactions(createdDeals, creditTransactions),
+    [createdDeals, creditTransactions],
+  );
   const transactions = filterAccountTransactions(allTransactions, filter);
   const moneyIn = allTransactions.filter((item) => item.direction === 'in');
   const moneyOut = allTransactions.filter((item) => item.direction === 'out');
@@ -79,24 +85,24 @@ export const AccountHistoryScreen = (): React.JSX.Element => {
         <Text style={styles.buttonText}>‹ Back to account</Text>
       </Pressable>
       <View style={styles.panel}>
-        <View style={styles.summaryRow}>
-          <View style={styles.summaryItem}>
-            <Text style={styles.transactionDetail}>Money in</Text>
-            <Text style={[styles.summaryAmount, { color: AppColors.success }]}>{formatTransactionTotals(moneyIn)}</Text>
+        <View style={[styles.summaryRow, isMobile && styles.mobileSummaryRow]}>
+          <View style={[styles.summaryItem, isMobile && styles.mobileSummaryItem]}>
+            <Text style={[styles.transactionDetail, isMobile && styles.mobileSummaryText]}>Money in</Text>
+            <Text style={[styles.summaryAmount, isMobile && styles.mobileSummaryText, { color: AppColors.success }]}>{formatTransactionTotals(moneyIn)}</Text>
           </View>
-          <View style={styles.summaryItem}>
-            <Text style={styles.transactionDetail}>Money out</Text>
-            <Text style={styles.summaryAmount}>{formatTransactionTotals(moneyOut)}</Text>
+          <View style={[styles.summaryItem, isMobile && styles.mobileSummaryItem]}>
+            <Text style={[styles.transactionDetail, isMobile && styles.mobileSummaryText]}>Money out</Text>
+            <Text style={[styles.summaryAmount, isMobile && styles.mobileSummaryText]}>{formatTransactionTotals(moneyOut)}</Text>
           </View>
         </View>
-        <View style={[styles.summaryRow, { marginTop: 16 }]}>
-          <View style={styles.summaryItem}>
-            <Text style={styles.transactionDetail}>Pending</Text>
-            <Text style={[styles.summaryAmount, { color: AppColors.warning }]}>{formatTransactionTotals(pending)}</Text>
+        <View style={[styles.summaryRow, isMobile && styles.mobileSummaryRow, { marginTop: 16 }]}>
+          <View style={[styles.summaryItem, isMobile && styles.mobileSummaryItem]}>
+            <Text style={[styles.transactionDetail, isMobile && styles.mobileSummaryText]}>Pending</Text>
+            <Text style={[styles.summaryAmount, isMobile && styles.mobileSummaryText, { color: AppColors.warning }]}>{formatTransactionTotals(pending)}</Text>
           </View>
-          <View style={styles.summaryItem}>
-            <Text style={styles.transactionDetail}>Held in escrow</Text>
-            <Text style={[styles.summaryAmount, { color: AppColors.infoText }]}>{formatTransactionTotals(heldInEscrow)}</Text>
+          <View style={[styles.summaryItem, isMobile && styles.mobileSummaryItem]}>
+            <Text style={[styles.transactionDetail, isMobile && styles.mobileSummaryText]}>Held in escrow</Text>
+            <Text style={[styles.summaryAmount, isMobile && styles.mobileSummaryText, { color: AppColors.infoText }]}>{formatTransactionTotals(heldInEscrow)}</Text>
           </View>
         </View>
       </View>
@@ -106,12 +112,12 @@ export const AccountHistoryScreen = (): React.JSX.Element => {
           accessibilityRole="button"
           disabled={printing}
           onPress={() => void printStatement()}
-          style={[styles.statementButton, printing && styles.transactionPressed]}
+          style={[styles.statementButton, isMobile && styles.mobileStatementButton, printing && styles.transactionPressed]}
         >
           <Ionicons name="print-outline" size={17} color={AppColors.textPrimary} />
           <Text style={styles.buttonText}>{printing ? 'Preparing statement…' : 'Print transaction statement'}</Text>
         </Pressable>
-        <View style={styles.filterRow}>
+        <View style={[styles.filterRow, isMobile && styles.mobileFilterRow]}>
           {filters.map((item) => (
             <Pressable
               key={item.key}
@@ -124,11 +130,12 @@ export const AccountHistoryScreen = (): React.JSX.Element => {
             </Pressable>
           ))}
         </View>
-        <Text style={styles.panelTitle}>All transactions · {transactions.length}</Text>
+        <Text style={[styles.panelTitle, isMobile && styles.mobileCenteredText]}>All transactions · {transactions.length}</Text>
         {transactions.map((transaction) => (
           <AccountTransactionRow
             key={transaction.id}
             transaction={transaction}
+            isMobile={isMobile}
             onPress={() => router.push({
               pathname: '/account/transaction/[transactionId]',
               params: { transactionId: transaction.id },

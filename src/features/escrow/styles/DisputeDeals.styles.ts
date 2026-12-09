@@ -64,4 +64,9 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
   emptyText: { color: AppColors.textMuted, fontSize: 13 },
+  mobileCard: { flexDirection: 'column', alignItems: 'stretch', padding: 16 },
+  mobileLeftGroup: { flexDirection: 'column', alignItems: 'center', minWidth: 0 },
+  mobileTextBlock: { alignItems: 'center', width: '100%' },
+  mobileCenteredText: { textAlign: 'center' },
+  mobileRightGroup: { flexDirection: 'column', alignItems: 'center', gap: 10 },
 });

@@ -9,6 +9,7 @@ import { styles } from '../styles/Account.styles';
 interface AccountTransactionRowProps {
   transaction: AccountTransaction;
   onPress?: () => void;
+  isMobile?: boolean;
 }
 
 const sourceIcon: Record<AccountTransactionSource, keyof typeof Ionicons.glyphMap> = {
@@ -26,12 +27,17 @@ const sourceLabel: Record<AccountTransactionSource, string> = {
 export const AccountTransactionRow = ({
   transaction,
   onPress,
+  isMobile = false,
 }: AccountTransactionRowProps): React.JSX.Element => (
   <Pressable
     accessibilityRole={onPress ? 'button' : undefined}
     disabled={!onPress}
     onPress={onPress}
-    style={({ pressed }) => [styles.transaction, pressed && styles.transactionPressed]}
+    style={({ pressed }) => [
+      styles.transaction,
+      isMobile && styles.mobileTransaction,
+      pressed && styles.transactionPressed,
+    ]}
   >
     <View style={[styles.directionIcon, transaction.direction === 'in' ? styles.moneyIn : styles.moneyOut]}>
       <Ionicons
@@ -40,12 +46,12 @@ export const AccountTransactionRow = ({
         color={transaction.direction === 'in' ? AppColors.success : AppColors.infoText}
       />
     </View>
-    <View style={styles.transactionCopy}>
-      <Text style={styles.transactionName}>{transaction.name}</Text>
-      <Text style={styles.transactionDetail}>{sourceLabel[transaction.source]} · {transaction.description}</Text>
-      <Text style={styles.transactionDetail}>{transaction.date} · {transaction.status}</Text>
+    <View style={[styles.transactionCopy, isMobile && styles.mobileTransactionCopy]}>
+      <Text style={[styles.transactionName, isMobile && styles.mobileTransactionText]}>{transaction.name}</Text>
+      <Text style={[styles.transactionDetail, isMobile && styles.mobileTransactionText]}>{sourceLabel[transaction.source]} · {transaction.description}</Text>
+      <Text style={[styles.transactionDetail, isMobile && styles.mobileTransactionText]}>{transaction.date} · {transaction.status}</Text>
     </View>
-    <Text style={[styles.transactionAmount, transaction.direction === 'in' && styles.amountIn]}>
+    <Text style={[styles.transactionAmount, isMobile && styles.mobileTransactionText, transaction.direction === 'in' && styles.amountIn]}>
       {transaction.direction === 'in' ? '+' : '-'}{formatTransactionAmount(transaction.amount, transaction.currency)}
     </Text>
   </Pressable>

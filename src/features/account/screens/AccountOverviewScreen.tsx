@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Alert, Pressable, Text, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
-import { ACCOUNT_BALANCE, ACCOUNT_NUMBER, formatAccountNaira } from '../data/accountData';
+import { ACCOUNT_NUMBER, formatAccountNaira } from '../data/accountData';
 import { getAccountTransactions } from '../data/accountTransactions';
 import { AccountPage } from '../components/AccountPage';
 import { AccountTransactionRow } from '../components/AccountTransactionRow';
@@ -23,7 +23,9 @@ export const AccountOverviewScreen = (): React.JSX.Element => {
   const [accountNumber, setAccountNumber] = useState('');
   const [amount, setAmount] = useState('');
   const createdDeals = useAppSelector((state) => state.escrow.deals);
-  const recentTransactions = getAccountTransactions(createdDeals).slice(0, 4);
+  const creditTransactions = useAppSelector((state) => state.creditFlow.transactions);
+  const balance = useAppSelector((state) => state.account.balance);
+  const recentTransactions = getAccountTransactions(createdDeals, creditTransactions).slice(0, 4);
 
   return (
     <AccountPage title="Account overview" subtitle="Send, receive and track your money.">
@@ -34,7 +36,7 @@ export const AccountOverviewScreen = (): React.JSX.Element => {
             const balance = await getWalletBalance(accessToken);
             setWalletBalance(balance);
         */}
-        <Text style={styles.balance}>{formatAccountNaira(ACCOUNT_BALANCE)}.00</Text>
+        <Text style={styles.balance}>{formatAccountNaira(balance)}.00</Text>
         <Text style={styles.details}>Account {ACCOUNT_NUMBER} · Tier 2</Text>
         <Text style={styles.details}>In ₦800,000 this month · Out ₦161,500</Text>
       </View>

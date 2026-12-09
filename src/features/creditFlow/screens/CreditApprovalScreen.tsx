@@ -30,8 +30,8 @@ export const CreditApprovalScreen = (): React.JSX.Element => {
     <CreditFlowPage
       title={isApproved ? 'Card approved' : 'Card request successful'}
       subtitle={isApproved ? 'Your credit card request has been approved.' : 'Your request has been received.'}
-      backLabel="Credit limit"
-      onBack={() => router.back()}
+      backLabel="Home"
+      onBack={() => router.replace('/home')}
     >
       <View style={styles.panel}>
         <View style={styles.requestSuccessIcon}>

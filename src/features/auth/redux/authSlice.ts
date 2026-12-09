@@ -23,8 +23,14 @@ const authSlice = createSlice({
     setMockUser(state, action: PayloadAction<UserProfile>) {
       state.currentUser = action.payload;
     },
+    setUserTier(state, action: PayloadAction<string>) {
+      state.currentUser.tier = action.payload;
+    },
+    logout(state) {
+      state.currentUser = MOCK_USER;
+    },
   },
 });
 
-export const { setMockUser } = authSlice.actions;
+export const { setMockUser, setUserTier, logout } = authSlice.actions;
 export default authSlice.reducer;

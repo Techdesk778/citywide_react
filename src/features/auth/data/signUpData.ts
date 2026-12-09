@@ -27,7 +27,6 @@ export interface SignUpPageData {
     cardholderLabel: string;
     cardholderName: string;
     validThruLabel: string;
-    validThruValue: string;
   };
   features: SignUpFeatureItem[];
   form: {
@@ -90,7 +89,6 @@ export const SIGNUP_DATA: SignUpPageData = {
     cardholderLabel: 'CARDHOLDER',
     cardholderName: 'NEW VERIFIED MEMBER',
     validThruLabel: 'VALID THRU',
-    validThruValue: '12/29',
   },
   features: [
     {

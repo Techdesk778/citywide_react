@@ -27,6 +27,9 @@ export const styles = StyleSheet.create({
   buttonSecondary: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, backgroundColor: AppColors.inputSurface, padding: 14, borderRadius: 11, marginTop: 9 },
   buttonText: { color: AppColors.text, fontSize: 13, fontWeight: '700' },
   buttonSecondaryText: { color: AppColors.textPrimary, fontSize: 13, fontWeight: '600', flex: 1 },
+  logoutButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 13, borderRadius: 11, marginTop: 16, backgroundColor: AppColors.dangerSurface, borderWidth: 1, borderColor: AppColors.dangerBorder },
+  logoutText: { color: AppColors.dangerText, fontSize: 13, fontWeight: '700' },
+  logoutError: { color: AppColors.dangerText, fontSize: 12, marginTop: 10 },
   progressTrack: { height: 7, borderRadius: 5, backgroundColor: AppColors.inputSurface, marginVertical: 12, overflow: 'hidden' },
   progressFill: { height: '100%', backgroundColor: AppColors.primary },
   progressCopy: { color: AppColors.textMuted, fontSize: 12 },
@@ -38,4 +41,13 @@ export const styles = StyleSheet.create({
   preferenceCopy: { flex: 1 },
   preferenceTitle: { color: AppColors.textPrimary, fontSize: 13, fontWeight: '600' },
   preferenceDescription: { color: AppColors.textMuted, fontSize: 11, marginTop: 3, lineHeight: 16 },
+  mobileProfileIdentity: { flexDirection: 'column', justifyContent: 'center', gap: 10 },
+  mobileIdentityCopy: {
+    flexGrow: 0,
+    flexShrink: 1,
+    flexBasis: 'auto',
+    width: '100%',
+    alignItems: 'center',
+  },
+  mobileCenteredText: { textAlign: 'center' },
 });

@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity, useWindowDimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { AppColors } from '@/shared/theme/Colors';
 import type { CompletedDealItem } from '../data/escrowData';
@@ -20,6 +20,9 @@ export const CompletedDealsList = ({
   // onViewReceipt receives an authoritative deal. The receipt/download endpoint
   // should be fetched on the destination screen:
   // GET /escrow/deals/{dealId}/receipt.
+  const { width } = useWindowDimensions();
+  const isMobile = width < 600;
+
   if (deals.length === 0) {
     return (
       <View style={styles.emptyBox}>
@@ -31,8 +34,8 @@ export const CompletedDealsList = ({
   return (
     <View style={styles.container}>
       {deals.map((deal) => (
-        <View key={deal.id} style={styles.card}>
-          <View style={styles.leftGroup}>
+        <View key={deal.id} style={[styles.card, isMobile && styles.mobileCard]}>
+          <View style={[styles.leftGroup, isMobile && styles.mobileLeftGroup]}>
             <View style={styles.iconBox}>
               <Ionicons
                 name="checkmark-done-outline"
@@ -40,12 +43,12 @@ export const CompletedDealsList = ({
                 color={AppColors.success}
               />
             </View>
-            <View style={styles.titleBlock}>
-              <Text style={styles.title}>{deal.title}</Text>
-              <Text style={styles.meta}>
+            <View style={[styles.titleBlock, isMobile && styles.mobileTitleBlock]}>
+              <Text style={[styles.title, isMobile && styles.mobileCenteredText]}>{deal.title}</Text>
+              <Text style={[styles.meta, isMobile && styles.mobileCenteredText]}>
                 {deal.category} • {deal.completedDate}
               </Text>
-              <View style={styles.progressRow}>
+              <View style={[styles.progressRow, isMobile && styles.mobileProgressRow]}>
                 {STEPS.map((label, index) => {
                   const isReleased = index === STEPS.length - 1;
                   return (
@@ -56,7 +59,7 @@ export const CompletedDealsList = ({
                           isReleased ? styles.releasedStepBar : styles.completedStepBar,
                         ]}
                       />
-                      <Text style={[styles.stepLabel, isReleased && styles.releasedStepLabel]}>
+                      <Text style={[styles.stepLabel, isMobile && styles.mobileCenteredText, isReleased && styles.releasedStepLabel]}>
                         {label}
                       </Text>
                     </View>
@@ -66,7 +69,7 @@ export const CompletedDealsList = ({
             </View>
           </View>
 
-          <View style={styles.rightGroup}>
+          <View style={[styles.rightGroup, isMobile && styles.mobileRightGroup]}>
             <Text style={styles.amount}>{deal.amount}</Text>
             <View style={styles.badge}>
               <Text style={styles.badgeText}>{deal.statusLabel}</Text>

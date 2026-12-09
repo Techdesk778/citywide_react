@@ -1,6 +1,6 @@
 import { ACTIVE_DEALS_DATA, COMPLETED_DEALS_DATA, DISPUTE_DEALS_DATA } from '@/features/escrow/data/escrowData';
 import type { EscrowDeal } from '@/features/escrow/redux/escrowSlice';
-import { CARD_TRANSACTIONS } from '@/features/creditFlow/data/creditFlowData';
+import { CARD_TRANSACTIONS, type CardTransaction } from '@/features/creditFlow/data/creditFlowData';
 import type { AccountTransaction, AccountTransactionFilter } from './accountData';
 import { ACCOUNT_TRANSACTIONS, formatTransactionAmount } from './accountData';
 
@@ -87,21 +87,22 @@ const staticEscrowTransactions: AccountTransaction[] = [
   }),
 ];
 
-const creditCardTransactions: AccountTransaction[] = CARD_TRANSACTIONS.map((transaction) => ({
-  id: `credit-${transaction.id}`,
-  name: transaction.merchant,
-  description: transaction.category,
-  date: transaction.date,
-  sortDate: transaction.sortDate,
-  amount: transaction.amount,
-  fee: 0,
-  currency: 'NGN',
-  direction: 'out',
-  status: transaction.status === 'Settled' ? 'Settled' : 'Pending',
-  source: 'creditCard',
-  reference: `CW-CARD-${transaction.id.toUpperCase()}`,
-  method: 'Citywide Platinum',
-}));
+const mapCreditCardTransactions = (transactions: CardTransaction[]): AccountTransaction[] =>
+  transactions.map((transaction) => ({
+    id: `credit-${transaction.id}`,
+    name: transaction.type === 'repayment' ? 'Credit card repayment' : transaction.merchant,
+    description: transaction.type === 'repayment' ? 'Payment to card balance' : transaction.category,
+    date: transaction.date,
+    sortDate: transaction.sortDate,
+    amount: transaction.amount,
+    fee: 0,
+    currency: 'NGN',
+    direction: 'out',
+    status: transaction.status === 'Settled' ? 'Settled' : 'Pending',
+    source: 'creditCard',
+    reference: `CW-CARD-${transaction.id.toUpperCase()}`,
+    method: transaction.type === 'repayment' ? 'Citywide Naira account' : 'Citywide Platinum',
+  }));
 
 const createdEscrowTransactions = (deals: EscrowDeal[]): AccountTransaction[] =>
   deals.map((deal) => {
@@ -139,10 +140,13 @@ const createdEscrowTransactions = (deals: EscrowDeal[]): AccountTransaction[] =>
     };
   });
 
-export const getAccountTransactions = (createdDeals: EscrowDeal[]): AccountTransaction[] => {
+export const getAccountTransactions = (
+  createdDeals: EscrowDeal[],
+  cardTransactions: CardTransaction[] = CARD_TRANSACTIONS,
+): AccountTransaction[] => {
   const transactions = [
     ...ACCOUNT_TRANSACTIONS,
-    ...creditCardTransactions,
+    ...mapCreditCardTransactions(cardTransactions),
     ...staticEscrowTransactions,
     ...createdEscrowTransactions(createdDeals),
   ];

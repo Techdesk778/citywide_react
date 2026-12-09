@@ -22,12 +22,12 @@ export const CitywideCreditCard = ({
   brandCode,
   cardLabel,
   statusBadge,
-  cardNumber = '4028 **** **** 8924',
+  cardNumber = '••••  ••••  ••••  ••••',
   cardholderLabel,
   cardholderName,
   validThruLabel,
   validThruValue,
-  limitAmount = '₦2,500,000.00',
+  limitAmount = 'Varies after verification',
   paybackText = '10% LOWEST PAYBACK',
 }: CitywideCreditCardProps): React.JSX.Element => {
   const { width } = useWindowDimensions();

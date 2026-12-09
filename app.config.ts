@@ -4,6 +4,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: config.name ?? 'citywide',
   slug: config.slug ?? 'citywide',
+  plugins: [...(config.plugins ?? []), 'expo-secure-store'],
   extra: {
     ...config.extra,
     api: {

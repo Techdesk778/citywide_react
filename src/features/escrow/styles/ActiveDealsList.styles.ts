@@ -76,4 +76,11 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
   emptyText: { color: AppColors.textMuted, fontSize: 13 },
+  mobileDealCard: { padding: 16, alignItems: 'stretch' },
+  mobileLeftCol: { flexDirection: 'column', alignItems: 'center', gap: 8 },
+  mobileTitleBlock: { flex: 0, width: '100%', alignItems: 'center' },
+  mobileCenteredText: { textAlign: 'center' },
+  mobileMiddleCol: { width: '100%', alignSelf: 'stretch' },
+  mobileAmountBadgeRow: { flexDirection: 'column', alignItems: 'center', gap: 6 },
+  mobileActionBtn: { width: '100%' },
 });

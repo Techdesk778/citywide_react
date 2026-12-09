@@ -29,32 +29,6 @@ export interface NavMenuProps {
   footerItem?: NavFooterItem;
 }
 
-/* ---------- Credit card ---------- */
-export type PaymentStatus = 'settled' | 'pending' | 'overdue';
-
-export interface CreditCardSummaryData {
-  cardName: string;
-  maskedNumber: string;
-  used: number;
-  available: number;
-  limit: number;
-  amountDue: number;
-  dueDate: string;
-  billingCycle: string;
-  interestRate: number;
-  paidBack: number;
-  paymentStatus: PaymentStatus;
-  /** Monthly usage, oldest first */
-  trend: number[];
-}
-
-export interface CreditCardSummaryProps {
-  data: CreditCardSummaryData;
-  hasRequestedCard?: boolean;
-  onRequestLimit?: () => void;
-  onViewCardInfo?: () => void;
-}
-
 /* ---------- Add cash ---------- */
 export interface CashPreset {
   id: string;
