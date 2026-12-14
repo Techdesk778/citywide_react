@@ -73,19 +73,7 @@ export const HomeScreen = (): React.JSX.Element => {
   ).length;
 
   const checkCreditLimit = (): void => {
-    if (hasCreditRequest || kycStatus === 'verified') {
-      router.push('/creditflow/limit');
-      return;
-    }
-
-    Alert.alert(
-      'Verify your account',
-      'Verify your account to check your credit limit and secure your card.',
-      [
-        { text: 'Not now', style: 'cancel' },
-        { text: 'Verify account', onPress: () => router.push('/kyc/verify?returnTo=limit') },
-      ],
-    );
+    router.push('/creditflow/limit');
   };
 
   const addCash = (
@@ -197,7 +185,7 @@ export const HomeScreen = (): React.JSX.Element => {
                     router.push('/creditflow/approval');
                     return;
                   }
-                  router.push('/creditflow/limit');
+                  checkCreditLimit();
                 }}
                 onViewCardInfo={() => router.push('/creditflow/card-info')}
               />

@@ -128,7 +128,7 @@ export const CreditLimitScreen = (): React.JSX.Element => {
             onPress={() => router.push(alreadyHasCard ? '/creditflow/score' : '/kyc/verify?returnTo=limit')}
             style={styles.button}
           >
-            <Text style={styles.buttonText}>{alreadyHasCard ? 'View credit score' : 'Verify account'}</Text>
+            <Text style={styles.buttonText}>{alreadyHasCard ? 'View credit score' : 'Continue verification'}</Text>
           </Pressable>
         </View>
       </CreditFlowPage>
